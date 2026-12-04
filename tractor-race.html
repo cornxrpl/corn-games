@@ -1686,6 +1686,9 @@
             <button class="tractor-choice" type="button" data-tractor="scribbles" aria-pressed="false" style="--tractor:#c98b4f">
               <span class="tractor-swatch scribbles-swatch" aria-hidden="true"><svg viewBox="0 0 100 68"><circle class="tire" cx="25" cy="52" r="14"/><circle class="hub" cx="25" cy="52" r="5.5"/><circle class="tire" cx="77" cy="54" r="9"/><circle class="hub" cx="77" cy="54" r="3.6"/><path class="scribbles-body" d="M17 41h21V16h23l9 23h18v13H17z"/><path class="window" d="M43 21h14l6 16H43z"/><path class="scribbles-body" d="M53 39h36v12H53z"/><rect class="scribbles-body" x="77" y="12" width="6" height="27" rx="2"/><circle class="paint-splash" cx="63" cy="44" r="6" fill="#ef3e34"/><circle class="paint-splash" cx="53" cy="30" r="4.5" fill="#2f78d0"/><circle class="paint-splash" cx="77" cy="45" r="3.8" fill="#f4c542"/><circle class="paint-splash" cx="48" cy="46" r="3.6" fill="#00c85a"/><path d="m63 35 2 5 5-3-2 5 5 2-5 2 2 5-5-3-2 5-2-5-5 3 2-5-5-2 5-2-2-5 5 3z" fill="#ef3e34" opacity=".82"/><path d="m53 22 1.5 4 4-2-2 4 4 1.5-4 1.5 2 4-4-2-1.5 4-1.5-4-4 2 2-4-4-1.5 4-1.5-2-4 4 2z" fill="#2f78d0" opacity=".82"/></svg></span><strong>Mr Scribbles 🎨</strong><small>Paint-splashed tractor</small>
             </button>
+            <button class="tractor-choice" type="button" data-tractor="zynart" aria-pressed="false" style="--tractor:#ef3e34">
+              <span class="tractor-swatch" aria-hidden="true"></span><strong>Zynart</strong><small>Every-color tractor · paint splatter trail</small>
+            </button>
             <button class="tractor-choice" type="button" data-tractor="cookie" aria-pressed="false" style="--tractor:#f6f6ee">
               <span class="tractor-swatch soccer-swatch" aria-hidden="true"><svg viewBox="0 0 100 68"><circle class="tire" cx="24" cy="55" r="9"/><circle class="hub" cx="24" cy="55" r="3.5"/><circle class="tire" cx="76" cy="55" r="7"/><circle class="hub" cx="76" cy="55" r="2.8"/><circle class="ball" cx="49" cy="30" r="25"/><path class="patch" d="m49 18 8 6-3 9H44l-3-9zM43 6h12l2 7-8 5-8-5zM70 14l4 11-5 6-8-5 1-9zM70 40l-8 10-8-1v-9l8-5zM44 49l-8 2-9-9 2-8 9 2zM27 27l-3-8 7-9 8 6-1 9z"/><path class="seam" d="M49 18V13M57 24l5-7M54 33l8 2M44 33l-6 3M41 24l-3-8M49 55l-5-6M74 25l-4 15M27 42l-3-17"/></svg></span><strong>Cookie 🍪</strong><small>Soccer-ball tractor · quick feet</small>
             </button>
@@ -2577,6 +2580,7 @@
       momagic: { name:'Mo Magic 🪄', boostLine:'Abracadabra!', color:'#56368a', max:.069, accel:.031, handling:1.24, magician:true },
       maganon: { name:'Maganon 🐂', boostLine:'Cow moo', color:'#174a8b', max:.073, accel:.028, handling:1.08, texas:true },
       scribbles: { name:'Mr Scribbles 🎨', boostLine:'Happy Farm, Happy Tree!', color:'#c98b4f', accent:'#f2c78d', max:.070, accel:.030, handling:1.18, palette:true },
+      zynart: { name:'Zynart', boostLine:'Splat! Color everywhere!', color:'#ef3e34', accent:'#f4c542', mark:'Zynart', max:.071, accel:.031, handling:1.12, zynart:true, colors:['#ef3e34','#ff8a1e','#f4c542','#00c85a','#2f78d0','#8e52ad'] },
       cookie: { name:'Cookie 🍪', boostLine:'You broke my farm, dang it!', color:'#f6f6ee', max:.071, accel:.030, handling:1.16, soccer:true },
       crypto: { name:'Crypto Noob 🙋‍♂️', boostLine:'Boost fast dahhh!', color:'#171917', accent:'#f4c542', max:.074, accel:.030, handling:1.1, german:true, mark:'CN' },
       xolo: { name:'Xolo 🐕', boostLine:'My tractor so fast!', color:'#39c5d6', accent:'#7b1e3a', trim:'#ffffff', max:.075, accel:.031, handling:1.13, xolo:true },
@@ -2861,6 +2865,22 @@
           '<circle cx="84" cy="47" r="9" fill="#00ff00"/><text x="84" y="51" text-anchor="middle" fill="#071009" font-size="12" font-weight="900">X</text>'+
           '<circle class="tire" cx="39" cy="57" r="17"/><circle class="hub" cx="39" cy="57" r="7"/><circle class="tire" cx="104" cy="59" r="11"/><circle class="hub" cx="104" cy="59" r="4.5"/>'+
           '<path d="M48 17 41 8 55 14M91 18l8-10 2 15" fill="#171c19" stroke="#00ff00" stroke-width="2" stroke-linejoin="round"/>'+
+          '</svg>';
+      }
+      if (profile.zynart) {
+        return '<svg viewBox="0 0 120 78" role="img" aria-label="'+profile.name+' rainbow tractor with Zynart on the door">'+
+          '<ellipse cx="59" cy="68" rx="51" ry="7" fill="rgba(0,0,0,.18)"/>'+
+          '<clipPath id="zynart-picker-body"><path d="M27 43h32V17h25l10 24h17v15H27z"/><path d="M58 39h49l7 7v12H56z"/></clipPath>'+
+          '<g clip-path="url(#zynart-picker-body)"><rect x="27" y="15" width="15" height="43" fill="#ef3e34"/><rect x="42" y="15" width="15" height="43" fill="#ff8a1e"/><rect x="57" y="15" width="15" height="43" fill="#f4c542"/><rect x="72" y="15" width="15" height="43" fill="#00c85a"/><rect x="87" y="15" width="15" height="43" fill="#2f78d0"/><rect x="102" y="15" width="14" height="43" fill="#8e52ad"/></g>'+
+          '<path class="outline" d="M27 43h32V17h25l10 24h17v15H27z" fill="none"/>'+
+          '<path class="outline" d="M58 39h49l7 7v12H56z" fill="none"/>'+
+          '<path class="window" d="M62 20h18l8 19H62z"/>'+
+          '<rect class="outline" x="96" y="10" width="7" height="30" rx="1.5" fill="#343a36"/>'+
+          '<rect x="60" y="42" width="40" height="11" rx="2" fill="#1c1033"/><text x="80" y="50.5" text-anchor="middle" fill="#f7f4e8" font-size="8" font-weight="900">Zynart</text>'+
+          '<g stroke="#20251f" stroke-width=".8"><circle cx="70" cy="33" r="3.4" fill="#ef3e34"/><circle cx="50" cy="26" r="2.8" fill="#2f78d0"/><circle cx="90" cy="30" r="2.6" fill="#f4c542"/><circle cx="36" cy="36" r="2.4" fill="#00c85a"/></g>'+
+          '<circle class="lamp" cx="109" cy="40" r="3.5"/>'+
+          '<circle class="tire" cx="31" cy="57" r="18"/><circle class="hub" cx="31" cy="57" r="7"/>'+
+          '<circle class="tire" cx="91" cy="59" r="13"/><circle class="hub" cx="91" cy="59" r="5"/>'+
           '</svg>';
       }
       if (profile.palette) {
@@ -3380,6 +3400,7 @@
           momagic:'Mo Magic 🪄 takes the lead! He just pulled first place out of his hat!',
           maganon:'Maganon 🐂 takes the lead! The Texas flag is flying out front!',
           scribbles:'Mr Scribbles 🎨 takes the lead! That paint-splashed tractor is coloring outside the lines!',
+          zynart:'Zynart takes the lead! That rainbow tractor is splattering paint all over first place!',
           cookie:'Cookie 🍪 takes the lead! That soccer-ball tractor found the top corner!',
           crypto:'Crypto Noob 🙋‍♂️ takes the lead! Those black, yellow, and red stripes are flying!',
           xolo:'Xolo 🐕 takes the lead! That hairless-dog tractor is sprinting away from the pack!',
@@ -5130,7 +5151,6 @@
       winners = winners.slice(0,8);
       renderBoard();
       addDebugEntry('Finish · ' + winningTractorName + ' won in ' + formatTime(elapsed));
-      if (window.Hub) { Hub.submitScore('tractor-race', sessionCoins); }
       setRaceMessageWithTractor('', winner, ' wins · ' + laps + (laps===1?' lap · ':' laps · ') + formatTime(elapsed));
       if (winner.player) {
         addDebugEntry('Victory fireworks started');
@@ -5146,6 +5166,7 @@
         finishAnnouncements.push('track-unlocked-' + unlock.key);
       });
       playAnnouncement(finishAnnouncements);
+      if (window.Hub) { Hub.submitScore('tractor-race', sessionCoins); }
     }
 
     function renderBoard() {
@@ -5326,6 +5347,16 @@
           [-10,0,10].forEach(function(webY){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-54-webPulse,webY);ctx.stroke();});
           [14,28,42,54].forEach(function(webX){var spread=3+webX*.16;ctx.beginPath();ctx.moveTo(-webX,-spread);ctx.quadraticCurveTo(-webX-4,0,-webX,spread);ctx.stroke();});
           ctx.restore();
+        } else if (profile.zynart) {
+          // Zynart's boost sprays a fan of paint splatters instead of flame.
+          for (var zynartTrail=0; zynartTrail<7; zynartTrail++) {
+            var zynartPhase = (now*.05 + zynartTrail*11) % 34;
+            ctx.fillStyle = profile.colors[zynartTrail % profile.colors.length];
+            ctx.globalAlpha = Math.max(0, .95 - zynartPhase*.026);
+            ctx.beginPath(); ctx.arc(-22 - zynartPhase, Math.sin(now*.014 + zynartTrail*2.3)*9, Math.max(1, 3.4 - zynartPhase*.07), 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(-24 - zynartPhase, Math.sin(now*.014 + zynartTrail*2.3)*9 + 3.4, 1.1, 0, Math.PI*2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
         } else {
           ctx.fillStyle='#ffd34e';
           ctx.beginPath();ctx.moveTo(-20,1);ctx.lineTo(-38,7);ctx.lineTo(-20,11);ctx.closePath();ctx.fill();
@@ -5552,9 +5583,16 @@
           ctx.save();ctx.beginPath();ctx.moveTo(-18,1);ctx.lineTo(-18,-16);ctx.lineTo(-2,-16);ctx.lineTo(5,-6);ctx.lineTo(24,-6);ctx.lineTo(24,3);ctx.lineTo(-18,3);ctx.closePath();ctx.clip();
           ctx.fillStyle=profile.blue;ctx.fillRect(-19,-4,44,3.2);ctx.fillStyle=profile.gold;ctx.fillRect(-19,-.5,44,3.2);ctx.fillStyle=profile.red;ctx.fillRect(-19,3,44,3.2);ctx.restore();
         }
+        if (profile.zynart) {
+          // Rainbow bands run the length of the body under the cab glass.
+          ctx.save();ctx.beginPath();ctx.moveTo(-18,1);ctx.lineTo(-18,-16);ctx.lineTo(-2,-16);ctx.lineTo(5,-6);ctx.lineTo(24,-6);ctx.lineTo(24,3);ctx.lineTo(-18,3);ctx.closePath();ctx.clip();
+          profile.colors.forEach(function(bandColor,bandIndex){ctx.fillStyle=bandColor;ctx.fillRect(-18+bandIndex*7.2,-17,7.2,21);});
+          ctx.restore();
+        }
         ctx.fillStyle='#bde9f2';ctx.beginPath();ctx.moveTo(-13,-13);ctx.lineTo(-4,-13);ctx.lineTo(1,-6);ctx.lineTo(-13,-6);ctx.closePath();ctx.fill();ctx.stroke();
         if (!profile.german) { ctx.fillStyle=profile.lenny ? profile.accent : (profile.nile ? profile.blue : profile.color);ctx.fillRect(2,-5,22,8); }
         if (profile.german) { ctx.fillStyle='#050505';ctx.fillRect(2,-5,22,2.7);ctx.fillStyle='#f4c542';ctx.fillRect(2,-2.3,22,2.7);ctx.fillStyle='#d71920';ctx.fillRect(2,.4,22,2.7); }
+        if (profile.zynart) { ctx.fillStyle='#f4c542';ctx.fillRect(2,-5,22,8); }
         if (profile.lenny) { ctx.fillStyle=profile.accent;ctx.fillRect(-18,-16,16,3.5); }
         if (profile.nile) { ctx.fillStyle=profile.gold;ctx.fillRect(2,-1,22,2.2);ctx.fillStyle=profile.red;ctx.fillRect(2,1.3,22,1.7); }
         ctx.fillStyle='rgba(255,245,187,.85)';ctx.fillRect(7,-3,12,2);
@@ -5580,6 +5618,13 @@
               var a=ray*Math.PI/3, inner=splash[2]*.7, outer=splash[2]*1.55;
               ctx.beginPath();ctx.moveTo(splash[0]+Math.cos(a-.18)*inner,splash[1]+Math.sin(a-.18)*inner);ctx.lineTo(splash[0]+Math.cos(a)*outer,splash[1]+Math.sin(a)*outer);ctx.lineTo(splash[0]+Math.cos(a+.18)*inner,splash[1]+Math.sin(a+.18)*inner);ctx.closePath();ctx.fill();
             }
+          });
+        }
+        if (profile.zynart) {
+          // Extra paint splats scattered over the rainbow bodywork.
+          [[16,-10,2.4,'#2f78d0'],[-13,-13,2,'#8e52ad'],[21,1,1.8,'#ef3e34'],[-15,0,1.7,'#00c85a']].forEach(function(splatDecal){
+            ctx.fillStyle=splatDecal[3];ctx.beginPath();ctx.arc(splatDecal[0],splatDecal[1],splatDecal[2],0,Math.PI*2);ctx.fill();
+            ctx.beginPath();ctx.arc(splatDecal[0]+splatDecal[2]*1.5,splatDecal[1]+splatDecal[2]*.6,splatDecal[2]*.42,0,Math.PI*2);ctx.fill();
           });
         }
         ctx.fillStyle=profile.lenny ? profile.accent : (profile.nile ? profile.blue : '#333');ctx.beginPath();ctx.roundRect(14,-23,5,-15+23,1.5);ctx.fill();ctx.beginPath();ctx.roundRect(13,-25,8,4,1.5);ctx.fill();
@@ -6514,6 +6559,25 @@
         ctx.globalAlpha=1;
       }
 
+      // Zynart flings little paint splatters out the back whenever it is on
+      // the throttle; boosting throws them farther, faster and thicker.
+      if(profile.zynart&&raceState==='racing'){
+        var splatCount=boosting?10:6;
+        for(var splat=0;splat<splatCount;splat++){
+          var splatPhase=(now*(boosting?.02:.013)+splat*1.71+key.length*.9)%10;
+          var splatSide=splat%2?1:-1;
+          var splatX=splatSide*(8+splatPhase*(boosting?3:1.9))+Math.sin(splat*7.3+now*.004)*4;
+          var splatY=27+splatPhase*(boosting?3.6:2.3);
+          var splatR=Math.max(1.2,3.6-splatPhase*.24);
+          ctx.globalAlpha=Math.max(0,.9-splatPhase*.075);
+          ctx.fillStyle=profile.colors[splat%profile.colors.length];
+          ctx.beginPath();ctx.arc(splatX,splatY,splatR,0,Math.PI*2);ctx.fill();
+          ctx.beginPath();ctx.arc(splatX+splatR*1.5,splatY-splatR*.6,splatR*.42,0,Math.PI*2);ctx.fill();
+          ctx.beginPath();ctx.arc(splatX-splatR*1.3,splatY+splatR*.8,splatR*.34,0,Math.PI*2);ctx.fill();
+        }
+        ctx.globalAlpha=1;
+      }
+
       ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=13;ctx.shadowOffsetY=9;
       ctx.fillStyle='rgba(20,14,8,.34)';ctx.beginPath();ctx.ellipse(0,24,47,12,0,0,Math.PI*2);ctx.fill();ctx.shadowColor='transparent';
       if(boosting){
@@ -6842,6 +6906,23 @@
         ctx.fillStyle='#050505';ctx.fillRect(-18,0,36,4);
         ctx.fillStyle='#f4c542';ctx.fillRect(-18,5,36,4);
         ctx.fillStyle='#d71920';ctx.fillRect(-18,10,36,4);
+      }
+      else if(profile.zynart){
+        // Zynart wears every color at once: blue and green fenders, a yellow
+        // roof, rainbow bands over the rear panel, paint splats on the cab,
+        // and its name on a dark door plate (the name text draws on top).
+        ctx.fillStyle='#2f78d0';ctx.strokeStyle='#101310';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-43,-12,25,11,5);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#00c85a';ctx.beginPath();ctx.roundRect(18,-12,25,11,5);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#f4c542';ctx.beginPath();ctx.roundRect(-25,-49,50,9,3);ctx.fill();ctx.stroke();
+        profile.colors.forEach(function(bandColor,bandIndex){
+          ctx.fillStyle=bandColor;ctx.fillRect(-18+bandIndex*6,0,6,3.6);
+          ctx.fillStyle=profile.colors[(bandIndex+3)%profile.colors.length];ctx.fillRect(-18+bandIndex*6,11.4,6,3.2);
+        });
+        ctx.fillStyle='#1c1033';ctx.strokeStyle='#f7f4e8';ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(-17,4,34,7.5,2);ctx.fill();ctx.stroke();
+        [['#ff8a1e',-24,-24,3.4],['#8e52ad',24,-26,3],['#2f78d0',-13,-33,2.4],['#ef3e34',14,-36,2.2]].forEach(function(splatDecal){
+          ctx.fillStyle=splatDecal[0];ctx.beginPath();ctx.arc(splatDecal[1],splatDecal[2],splatDecal[3],0,Math.PI*2);ctx.fill();
+          ctx.beginPath();ctx.arc(splatDecal[1]+splatDecal[3]*1.4,splatDecal[2]+splatDecal[3]*.5,splatDecal[3]*.4,0,Math.PI*2);ctx.fill();
+        });
       }
       else if(profile.palette){
         // Paintball splat decals over the original palette-tan body; no palette shape.
