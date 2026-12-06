@@ -19,6 +19,8 @@
   }
   h1 { font-size: clamp(1.6rem, 6vw, 2.6rem); text-align: center; color: #ffe600; margin-bottom: 8px; }
   p.sub { text-align: center; color: #b6ffb6; margin-bottom: 24px; }
+  #refresh-all { display: block; margin: 0 auto 16px; padding: 12px 28px; font-size: 1.05rem; font-weight: 700; color: #000; background: #00ff00; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  #refresh-all:active { background: #9dff9d; }
   .banner { width: 100%; max-width: 480px; margin-bottom: 28px; }
   .banner img { width: 100%; display: block; border-radius: 14px; border: 2px solid #ffe600; }
   .banner p { text-align: center; color: #b6ffb6; margin-top: 10px; font-size: 0.95rem; }
@@ -58,6 +60,7 @@
 </head>
 <body>
   <h1>🌽 Corn Games Arcade 🌽</h1>
+  <button id="refresh-all" type="button">↻ Refresh</button>
   <p class="sub">Pick a game — all free, all in your browser.</p>
   <div class="banner">
     <img src="./hub-pics/collage.jpg" alt="All fifteen Corn Games">
@@ -107,5 +110,12 @@
   </div>
   <footer>Your saves live only in your own browser — nothing you do in a game is sent anywhere.</footer>
   <script src="./shared/hub.js"></script>
+  <script>
+    document.getElementById('refresh-all').addEventListener('click', function () {
+      var u = new URL(location.href);
+      u.searchParams.set('_r', Date.now());
+      location.href = u.toString();
+    });
+  </script>
 </body>
 </html>
