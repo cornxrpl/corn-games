@@ -399,6 +399,76 @@
       .switch input:checked + .track::after{ left:26px; }
       .switch input:focus-visible + .track{ outline:3px solid var(--accent); outline-offset:2px; }
 
+      /* ---------- Landscape fit (iPad & PC landscape): whole question + whole floor plan on screen, no scrolling ----------
+         While a run is showing, the game UI is sized to the viewport height: HUD on top, then the two
+         columns stretch to fill what is left. The work-order card is compressed hard (tighter padding,
+         smaller type, shorter room buttons) so the full question — work order, specs, all six room
+         buttons, and Install It — fits the column with room to spare, and the floor plan SVG is scaled
+         by HEIGHT instead of width so all six rooms show at once. During the bonus question the room
+         picker (heading, hint, room buttons, Install It) is swapped out — placement is finished by
+         then — so the bonus fits the same column too, and once the bonus is answered the install
+         feedback above it gives up its space. The play state never scrolls, page or card; only the
+         long end-of-run scorecard scrolls inside its card. Portrait and narrow screens keep the
+         normal stacked, scrolling layout. */
+      @media (orientation: landscape) and (min-width: 900px){
+        #gameUI:not([hidden]){
+          display:flex; flex-direction:column;
+          height:calc(100dvh - 48px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        /* On the Corn Games host the sticky top bar takes ~60px of flow height above the wrap. */
+        body.corn-host #gameUI:not([hidden]){
+          height:calc(100dvh - 108px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        #gameUI .hud{ position:static; flex:none; padding:6px 10px; gap:8px; }
+        #gameUI .hud .stat{ padding-right:8px; }
+        #gameUI .hud .stat b{ font-size:1.2rem; }
+        #gameUI .hud-home-btn{ min-height:42px; padding:7px 11px; }
+        #gameUI .burger{ width:42px; height:42px; min-height:42px; }
+        #gameUI .layout{ flex:1; min-height:0; margin-top:8px; gap:12px; grid-template-columns:390px 1fr; align-items:stretch; }
+
+        /* Compressed work-order card — no scroll while playing; the scorecard (end screen) is the
+           only state allowed to scroll inside the card. */
+        #workCard{ padding:10px 12px; overflow:hidden; }
+        #workCard:has(.end.show){ overflow-y:auto; overscroll-behavior:contain; }
+        #workCard .wo-top{ margin-bottom:3px; }
+        #workCard .wo-tag{ padding:3px 10px; font-size:.85rem; }
+        #workCard .wo-dots i{ width:9px; height:9px; }
+        #workCard .progress{ height:8px; margin:2px 0 6px; }
+        #playArea > p:first-of-type{ font-size:.92rem; }
+        #workCard .item-name{ font-size:1.55rem; margin:0 0 3px; }
+        #workCard .item-desc{ font-size:.92rem; line-height:1.35; margin-bottom:6px; }
+        #workCard .spec{ padding:7px 9px; font-size:.88rem; line-height:1.35; margin-bottom:8px; }
+        #workCard .spec svg{ width:18px; height:18px; }
+        #workCard h3{ font-size:1.1rem; margin-bottom:0; }
+        #placeHead + p{ margin-bottom:6px !important; }
+        #workCard .room-grid{ gap:6px; margin-bottom:8px; }
+        #workCard .room-btn{ min-height:44px; padding:5px 6px; font-size:.95rem; line-height:1.15; }
+        #workCard .room-btn small{ font-size:.72rem; }
+        #workCard .btn{ min-height:42px; padding:8px 14px; }
+        #workCard .feedback{ margin-top:8px; padding:9px 11px; font-size:.95rem; }
+        #workCard .feedback b.headline{ font-size:1.2rem; }
+        #workCard .bonus{ margin-top:8px; padding-top:8px; }
+        #workCard .bonus .q{ font-size:.98rem; line-height:1.3; margin:2px 0 8px; }
+        #workCard .opt{ min-height:44px; padding:7px 9px; font-size:.92rem; line-height:1.3; }
+        /* Bonus is up: placement is done, so the picker swaps out to make room for it. */
+        #playArea:has(.bonus.show) #placeHead,
+        #playArea:has(.bonus.show) #placeHead + p,
+        #playArea:has(.bonus.show) .room-grid,
+        #playArea:has(.bonus.show) #installBtn{ display:none; }
+        /* Bonus answered: its own feedback replaces the install feedback above it, and the
+           now-disabled answer options swap out so the feedback and Next Job button fit. */
+        #playArea:has(#bonusFeedback.show) #feedback{ display:none; }
+        #playArea:has(#bonusFeedback.show) .opt-grid{ display:none; }
+
+        /* Floor plan scaled to the available height */
+        .plan-card{ display:flex; flex-direction:column; padding:10px 12px; overflow:hidden; }
+        .plan-head{ padding:0 2px 4px; }
+        .plan-head h2{ font-size:1.35rem; }
+        .plan-hint{ font-size:.88rem; padding:0 2px 6px; }
+        .plan-scroll{ flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:6px; }
+        svg.plan{ height:100%; width:auto; max-width:100%; min-height:0; }
+      }
+
       @media (prefers-reduced-motion: reduce){
         *{ transition:none !important; }
       }
