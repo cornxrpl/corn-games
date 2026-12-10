@@ -692,7 +692,7 @@
           <div class="end" id="endScreen">
             <span class="wo-tag">Final Scorecard</span>
             <div class="big-score"><span id="finalScore">0</span> pts</div>
-            <span class="rank" id="finalRank">Journeyman Contractor</span>
+            <span class="rank" id="finalRank">Trainee Question</span>
             <p id="finalMsg" style="color:var(--muted);margin:0"></p>
             <div class="congrats-banner" id="levelCongrats" hidden>
               <b id="levelCongratsTitle">Congratulations!</b>
@@ -872,8 +872,8 @@
       <h3>Difficulty Levels</h3>
       <ul>
         <li><b>Trainee (Easy)</b> — 2 tries per job, spec sheet shown, no clock, bonus questions drawn from the whole bank. Install 100/50 pts · Bonus +50 pts · 3-in-a-row streak +15 pts. Max 1,950 pts · Pass bar 1,365 pts (70%).</li>
-        <li><b>Journeyman (Medium)</b> — 2 tries, no spec sheet, 90 seconds per job, bonus questions drawn from the tougher end of the bank. Install 150/75 pts · Bonus +75 pts · 3-in-a-row streak +20 pts. Max 2,925 pts · Pass bar 2,048 pts (70%). <b>Unlock:</b> pass Trainee — score at least 1,365 of 1,950 pts.</li>
-        <li><b>Master Contractor (Hard)</b> — 1 try only, no spec sheet, 60 seconds per job, the toughest bonus question on every job. Install 200 pts · Bonus +100 pts · 3-in-a-row streak +25 pts. Max 3,900 pts · Pass bar 2,730 pts (70%). <b>Unlock:</b> pass Journeyman — score at least 2,048 of 2,925 pts.</li>
+        <li><b>Journeyman (Medium)</b> — 2 tries, no spec sheet, 90 seconds per job, bonus questions drawn from the hard end of the bank — closer wrong answers and real code minimums that Trainee never sees. Install 150/75 pts · Bonus +75 pts · 3-in-a-row streak +20 pts. Max 2,925 pts · Pass bar 2,048 pts (70%). <b>Unlock:</b> pass Trainee — score at least 1,365 of 1,950 pts.</li>
+        <li><b>Master Contractor (Hard)</b> — 1 try only, no spec sheet, 60 seconds per job, bonus questions drawn only from the hardest set in the bank — two-step math, look-alike tools, and code checks you have to know cold. Install 200 pts · Bonus +100 pts · 3-in-a-row streak +25 pts. Max 3,900 pts · Pass bar 2,730 pts (70%). <b>Unlock:</b> pass Journeyman — score at least 2,048 of 2,925 pts.</li>
       </ul>
       <p style="color:var(--muted)">Everyone starts as a Trainee on the Home Screen and works their way up. Passing means at least 70% of the level's max points — just finishing a run is not enough. Unlocked levels stay open on this device. Leaving mid-run? Tap <b>Back to Home</b> in the top bar — your progress is saved on this device, and Resume on the Home Screen picks the run up at the job you left.</p>
 
@@ -932,7 +932,13 @@
             why: "IPC 504.7 calls for a pan drain of at least 3/4 in, piped to an approved drainage location. A smaller line can't carry a real leak away — and a pan with nowhere to drain is just a rust bucket under the tank." },
           { type: "Name the Tool", q: "Specific step: the gas piping to the new heater is done and pressurized. Before anyone lights the pilot, every threaded joint gets checked for leaks. Which of these is the right check?",
             options: ["Brush-on leak-detection fluid on each joint — it bubbles where gas escapes", "A lighter passed slowly along each joint — the flame jumps at a leak", "A non-contact voltage pen waved at the pipe — it chirps at a leak", "Hold your ear to each joint and listen for the hiss"], answer: 0,
-            why: "Leak-detection fluid — or an electronic combustible-gas sniffer — is the safe, standard check: bubbles form exactly at the leak. Never hunt a gas leak with an open flame, a voltage pen can't sense gas, and a small leak makes no sound at all." }
+            why: "Leak-detection fluid — or an electronic combustible-gas sniffer — is the safe, standard check: bubbles form exactly at the leak. Never hunt a gas leak with an open flame, a voltage pen can't sense gas, and a small leak makes no sound at all." },
+          { type: "Code Check", q: "The temperature-and-pressure relief valve gets its discharge pipe. Code is picky about where that pipe is allowed to end. Which termination passes?",
+            options: ["It ends no more than 6 in above the floor or the flood rim of the waste receptor it drains to", "It ends flush with the floor so nothing can splash back up the pipe", "It can end anywhere inside the drain pan under the tank", "It ends 12 to 18 in above the floor so a discharge stays visible"], answer: 0,
+            why: "IRC P2804.6 caps the discharge outlet at 6 in above the floor or the receptor's flood rim, through an air gap — close enough that a discharging valve can't build pressure or spray scalding water across the room. Dumping into the pan, tying straight into drainage, or ending it high all fail, and a threaded or trapped discharge pipe is banned for the same reason." },
+          { type: "Measure It", q: "Vent math on the gas heater: the vent connector has to slope up toward the chimney at a minimum of 1/4 in per foot of run. Your connector runs 9 ft horizontally. What's the minimum total rise from the heater to the chimney thimble?",
+            options: ["2-1/4 in", "1-1/4 in", "4-1/2 in", "9 in"], answer: 0,
+            why: "9 ft x 1/4 in per ft = 2-1/4 in of rise, minimum. Any flatter and the flue gases stall in the connector, spill at the draft hood, and push carbon monoxide into the room instead of up the chimney — which is why the slope is a code number, not a suggestion." }
         ]
         },
         {
@@ -947,7 +953,13 @@
             why: "The flange belongs flush to about 1/4 in above the finished floor so the wax ring compresses and seals — extender rings exist for exactly this repair. Double wax rings shift and blow out, caulk hides a leak instead of fixing it, and over-torquing closet bolts cracks porcelain." },
           { type: "Name the Tool", q: "Specific step: the new bowl is set but rocks slightly on the tile. A pro takes the rock out without cracking the china. Which of these does it?",
             options: ["Plastic toilet shims slipped under the base edge and trimmed flush — then the base is caulked with the back left open", "The closet bolts, cranked down harder until the rocking stops", "A full perimeter bead of silicone, gluing the bowl solid to the floor", "A second wax ring wedged under the high side"], answer: 0,
-            why: "Plastic shims take the rock out without stressing the porcelain. The caulk line is left open at the back on purpose: if the wax seal ever fails, water shows there instead of rotting the subfloor in secret. Cranking the bolts is how bowls crack." }
+            why: "Plastic shims take the rock out without stressing the porcelain. The caulk line is left open at the back on purpose: if the wax seal ever fails, water shows there instead of rotting the subfloor in secret. Cranking the bolts is how bowls crack." },
+          { type: "Measure It", q: "You tape the clearances on a tight water-closet layout: 15 in from the centerline to the side wall on the left, 14 in to the vanity on the right. Code wants 15 in from the centerline to any obstruction. Where does this layout stand?",
+            options: ["It passes — 15 in on one side covers the other", "29 in total width — the 14-in side fails on its own, and the layout is 1 in under the 30-in minimum width", "30 in total — it passes exactly", "It fails by 2 in — only the smaller side counts"], answer: 1,
+            why: "15 + 14 = 29 in. The rule is 15 in from the centerline to ANY side obstruction, so the 14-in side already fails by itself — and the combined width lands 1 in under the 30-in minimum. Clearances don't average out, and 'close on one side' is not a thing an inspector signs." },
+          { type: "Code Check", q: "The closet bend under the new bowl: what's the smallest drain size code allows for a water closet?",
+            options: ["2 in", "2-1/2 in", "3 in", "4 in"], answer: 2,
+            why: "A water closet needs a 3-in drain minimum — it's the largest fixture discharge in the house and has to pass solids without choking. Four inches is common on the building drain downstream, but 3 in is the fixture minimum; 2 in and 2-1/2 in belong to lavs, tubs, and showers." }
         ]
         },
         {
@@ -962,7 +974,13 @@
             why: "55,000 ÷ 10,000 × 100 = 550 CFM minimum. Undersize the hood and grease and combustion gases spill into the room no matter how nice the range is — sizing the vent to the burners is part of the install, not an upsell." },
           { type: "Name the Tool", q: "Specific step: every range ships with an anti-tip bracket, and installing it is not optional. Done right, the bracket…",
             options: ["Screws to the floor or wall behind the range and captures the rear leveling foot, so the unit can't tip forward when weight lands on the open door", "Clips the range to the countertop edge so it can't slide sideways", "Bolts the oven door shut — it's shipping hardware that comes off at delivery", "Straps the range cabinet to the base cabinet next to it"], answer: 0,
-            why: "Anti-tip brackets have been required for decades because a child standing on an open oven door can pull a range over. The bracket anchors low at the back and traps the rear leveling foot — it has nothing to do with the door or the countertop." }
+            why: "Anti-tip brackets have been required for decades because a child standing on an open oven door can pull a range over. The bracket anchors low at the back and traps the rear leveling foot — it has nothing to do with the door or the countertop." },
+          { type: "Code Check", q: "The cabinets over the range are unprotected wood — no listed hood exception, no protected underside. What's the minimum vertical clearance code allows from the cooktop surface up to that combustible material?",
+            options: ["24 in", "30 in", "18 in", "36 in"], answer: 1,
+            why: "30 in from the top of the range to unprotected combustibles above it (IRC M1901). The 24-in figure people quote only applies under the exceptions — a listed hood or a protected cabinet underside. Guessing 24 over bare wood cabinets is how kitchens fail inspection, and how cabinet bottoms scorch." },
+          { type: "Measure It", q: "Same 100-CFM-per-10,000-BTU shop rule, harder burner set: 17,000 + 15,000 + 12,000 + 9,500 + 5,000 BTU. What's the minimum hood rating — and what do you actually hang?",
+            options: ["550 CFM — round the total down, it's close enough", "585 CFM exactly — hoods come in that rating", "480 CFM — the little simmer burner doesn't count", "585 CFM by the math — so you hang the next size up, a 600 CFM hood"], answer: 3,
+            why: "17,000 + 15,000 + 12,000 + 9,500 + 5,000 = 58,500 BTU, and 58,500 / 10,000 x 100 = 585 CFM minimum. Hoods don't come in a 585 — you round UP to the 600. Rounding the burners down, or quietly dropping the simmer burner, undersizes the vent on paper and in the kitchen." }
         ]
         },
         {
@@ -977,7 +995,13 @@
             why: "A fan brace (bar hanger) listed for fan support spreads the load across both joists. Drywall alone can't carry a running fan — toggle bolts and plastic boxes are for static light fixtures, and a fan works itself loose on them." },
           { type: "Code Check", q: "First run: the fan wobbles badly on high speed. Before swapping parts, what's the first check a pro makes?",
             options: ["That every blade screw is snug and all blades sit at the same height off the ceiling — then balance with the kit from the box", "That the downrod is the longest one available for the room", "Whether the circuit is wired through a dimmer switch", "Whether the canopy is tight against the ceiling"], answer: 0,
-            why: "Most wobbles are a loose blade screw or one blade sitting higher than the rest — measure blade tips to the ceiling, snug everything, then use the balancing kit. A dimmer on a fan motor is a real problem, but it causes hum and motor burnout, not wobble." }
+            why: "Most wobbles are a loose blade screw or one blade sitting higher than the rest — measure blade tips to the ceiling, snug everything, then use the balancing kit. A dimmer on a fan motor is a real problem, but it causes hum and motor burnout, not wobble." },
+          { type: "Code Check", q: "The box is stamped as listed for fan support. Up to what fan weight will that listed box carry the fan on its own — past that weight, the fan has to be supported independently of the box?",
+            options: ["35 lb", "50 lb", "70 lb", "100 lb"], answer: 2,
+            why: "NEC 314.27(C): a box listed for fan support carries a fan up to 70 lb; heavier than that, the fan must be supported independently of the box. The 50-lb figure is the cap for a plain luminaire box — not a fan rating at all — and hanging a heavy fan on luminaire logic makes the box the failure point." },
+          { type: "Measure It", q: "An 11-ft ceiling takes a 36-in downrod, and the blade plane sits 6 in below the end of the rod. Where do the blades land — and does the install pass the 7-ft code minimum?",
+            options: ["8 ft — passes, mid-range", "7 ft 6 in — passes, 6 in above the minimum", "7 ft — passes, right at the minimum", "6 ft 6 in — fails, under the minimum"], answer: 1,
+            why: "132 in of ceiling, minus the 36-in rod, minus the 6 in from rod end to blade plane = 90 in = 7 ft 6 in. The two easy mistakes are forgetting that last 6 in (which hands you a wrong 8 ft) and fumbling the feet-and-inches conversion. 7 ft 6 in clears the 7-ft floor with 6 in to spare." }
         ]
         },
         {
@@ -992,7 +1016,13 @@
             why: "22 + (3 × 5) = 37 ft effective — over the 35-ft cap in IRC M1502. Long, elbow-heavy vents clog with lint, dry slowly, and turn into a fire risk, which is exactly what the limit is written to prevent." },
           { type: "Code Check", q: "The homeowner hands you a coil of white plastic flex duct for the dryer vent. Why does a pro refuse to install it?",
             options: ["Dryer vents must be metal — plastic flex traps lint in its ridges, crushes easily, and is a fire hazard", "Plastic flex is fine, but only on runs under 8 ft", "Plastic flex vents are only banned on gas dryers, not electric ones", "The white finish won't match the laundry pair"], answer: 0,
-            why: "IRC M1502 requires dryer exhaust duct to be metal — smooth-wall rigid is best. Plastic and foil flex trap lint in every ridge, and lint plus heat is the classic dryer-fire recipe. The rule covers electric dryers just the same." }
+            why: "IRC M1502 requires dryer exhaust duct to be metal — smooth-wall rigid is best. Plastic and foil flex trap lint in every ridge, and lint plus heat is the classic dryer-fire recipe. The rule covers electric dryers just the same." },
+          { type: "Code Check", q: "The washer's standpipe: code brackets how tall it can stand above its trap. Which range passes?",
+            options: ["6 in to 18 in above the trap weir", "18 in to 42 in above the trap weir", "42 in minimum, no maximum", "Any height, as long as the drain hose is strapped down"], answer: 1,
+            why: "IRC P2706.2: the standpipe must extend between 18 and 42 in above the trap weir. Shorter, and the washer's discharge can splash out or siphon back; taller, and the pump is lifting against too much head while the trap seal gets sucked dry. The 6-to-18 figure belongs to the trap's height above the floor — a different measurement on the same install." },
+          { type: "Measure It", q: "Vent run, harder route: 19 ft of straight pipe, two 90-degree elbows, and two 45-degree elbows. A 90 counts 5 ft against the 35-ft limit; a 45 counts 2-1/2 ft. Where does this run stand?",
+            options: ["29 ft effective — comfortably under, 45s don't count", "39 ft effective — 4 ft over, reroute it", "34 ft effective — passes with 1 ft to spare", "35 ft effective — right at the limit, so it fails"], answer: 2,
+            why: "19 + (2 x 5) + (2 x 2-1/2) = 19 + 10 + 5 = 34 ft — one foot under the 35-ft cap in IRC M1502. The traps run both ways: counting 45s as full 90s puts you at 39 and sends you rerouting a legal vent, while skipping them puts you at 29 and leaves you complacent about a run that's nearly maxed out." }
         ]
         },
         {
@@ -1007,7 +1037,13 @@
             why: "A GFCI trips at about 5 mA of current leaking to ground — far below what a 15- or 20-amp breaker even notices, and below the let-go threshold that can stop a heart. That gap between 5 mA and 15 A is the whole reason the device exists." },
           { type: "Name the Tool", q: "Specific step: the new GFCI trips the instant it resets, with nothing plugged into it. How do you pin down whether the fault is at this device or downstream?",
             options: ["Pull the LOAD-side conductors off and reset — if it holds, the fault is in a downstream receptacle or its wiring", "Swap it for a standard receptacle so the tripping stops", "Move the circuit to a 30-amp breaker so it can ride through the fault", "Tape the ground wire off and see if it holds"], answer: 0,
-            why: "Isolating LINE from LOAD is the standard diagnostic: if the device holds with the load side disconnected, the ground fault lives downstream. Defeating the protection — a plain receptacle, a bigger breaker, a taped ground — leaves a live fault sitting in a wet location." }
+            why: "Isolating LINE from LOAD is the standard diagnostic: if the device holds with the load side disconnected, the ground fault lives downstream. Defeating the protection — a plain receptacle, a bigger breaker, a taped ground — leaves a live fault sitting in a wet location." },
+          { type: "Code Check", q: "This bathroom's receptacles are going on their own circuit. What does code require of that circuit?",
+            options: ["15-amp is fine if the bathroom lighting is on a separate switch leg", "20-amp, and it can also carry the bedroom receptacles next door", "Any size, as long as every receptacle on it is a GFCI", "20-amp, feeding only receptacle outlets in the bathroom or bathrooms — no lights, no fans, no other rooms"], answer: 3,
+            why: "NEC 210.11(C)(3) calls for a 20-amp circuit for bathroom receptacles, and it serves receptacles only — either the receptacles in every bathroom and nothing else, or, wired the other allowed way, everything in ONE bathroom only. A 15-amp circuit shared with lights or the next room is the classic fail." },
+          { type: "Measure It", q: "Code wants a receptacle within 3 ft of the outside edge of each basin. The basin's outside edge tapes 40 in from the nearest receptacle on the counter wall. Where does it stand?",
+            options: ["Passes — the limit at a basin is 4 ft", "Fails — 4 in beyond the 3-ft reach", "Passes — GFCI protection extends the allowed reach", "Fails — receptacles must be within 2 ft of a basin"], answer: 1,
+            why: "3 ft is 36 in. 40 - 36 = 4 in too far (NEC 210.52(D)) — a cord has to reach the basin without stretching across the water, and that 3-ft rule doesn't stretch for GFCI protection or good intentions." }
         ]
         },
         {
@@ -1022,7 +1058,13 @@
             why: "IRC R314 requires alarms inside each bedroom, outside each sleeping area, and on every level including the basement, interconnected so one alarm triggers them all. One lone unit in one bedroom does not bring a house up to code." },
           { type: "Measure It", q: "Ceiling-mounted alarms have to stay out of the dead-air corner where the wall meets the ceiling — at least 4 in from the side wall. Your first mark tapes 2 in off the wall. How do you fix the mark?",
             options: ["Move it at least 2 in farther out from the wall", "It can stay — 2 in is within tolerance", "Move it onto the wall instead, 2 in below the ceiling", "Center it in the room no matter where the door swings"], answer: 0,
-            why: "Smoke curls into the wall-ceiling corner and stalls there — the 4-in dead-air rule keeps the sensor in moving air. Two inches is inside that dead zone, so the mark moves out at least 2 in. (Wall mounting has its own rule: the top of the unit 4 to 12 in below the ceiling.)" }
+            why: "Smoke curls into the wall-ceiling corner and stalls there — the 4-in dead-air rule keeps the sensor in moving air. Two inches is inside that dead zone, so the mark moves out at least 2 in. (Wall mounting has its own rule: the top of the unit 4 to 12 in below the ceiling.)" },
+          { type: "Code Check", q: "The house has a gas furnace and an attached garage, so CO alarms are part of this job too. Where does code put them?",
+            options: ["Inside every bedroom, mounted beside the smoke alarm", "Only in the room with the furnace, where CO starts", "Outside each separate sleeping area, in the immediate vicinity of the bedrooms", "In the kitchen, because of the gas range"], answer: 2,
+            why: "IRC R315: with fuel-fired appliances or an attached garage, CO alarms go outside each sleeping area in the immediate vicinity of the bedrooms — where they'll wake the people CO would otherwise find asleep. The furnace room is where CO starts, but an alarm there does nobody down the hall any good, and the kitchen is a nuisance-alarm spot, not a required one." },
+          { type: "Measure It", q: "Your ceiling mark for the alarm tapes 30 in from the tip of the ceiling fan's blade sweep and 28 in from the nearest supply-air register. Placement rules want 36 in clear of both. What's the call?",
+            options: ["It passes — 30 in is the fan clearance", "Only the register matters — moving fan blades don't affect an alarm", "Center the mark between the two and call it even", "Move it — it's inside the minimum clearance for both the fan and the register"], answer: 3,
+            why: "Alarms need at least 36 in from a ceiling fan's blade sweep and at least 3 ft from supply registers — moving air dilutes and deflects smoke before it reaches the sensor, and the alarm sounds late. 30 in and 28 in both fail, so the mark moves until both clearances tape clean." }
         ]
         },
         {
@@ -1037,7 +1079,13 @@
             why: "NEC 110.26 requires 36 in of clear depth in front of the panel, plus 30 in of width and 6 ft 6 in of headroom, kept clear permanently — residential included. 36 − 28 = 8 in short, and 'we'll move it if we ever need in there' does not pass inspection." },
           { type: "Name the Tool", q: "Specific step: landing the feeders, the panel label calls out an exact torque for the main lugs. Which of these puts the lugs at spec?",
             options: ["A torque wrench — or a torque screwdriver on smaller lugs — set to the value printed on the panel label", "An impact driver run until it starts to click", "A nut driver, hand-tight plus a quarter turn by feel", "Channel locks, as tight as your grip allows"], answer: 0,
-            why: "NEC 110.14(D) requires terminations torqued to the manufacturer's listed value with the right tool. Under-torqued lugs overheat and arc; over-torqued lugs crack and creep loose. 'By feel' is how panel fires start." }
+            why: "NEC 110.14(D) requires terminations torqued to the manufacturer's listed value with the right tool. Under-torqued lugs overheat and arc; over-torqued lugs crack and creep loose. 'By feel' is how panel fires start." },
+          { type: "Code Check", q: "The homeowner wants the new panel tucked out of sight. Which of these locations fails code no matter how much working space you keep clear in front of it?",
+            options: ["On the garage wall", "Inside a clothes closet", "On a basement wall", "In the laundry room"], answer: 1,
+            why: "NEC 240.24(D) bans overcurrent devices in clothes closets — easily ignitable material stored right against the gear — and 240.24(E) keeps them out of bathrooms. A garage, basement, or laundry wall is fine as long as the 110.26 working space stays clear; a closet full of clothes never is." },
+          { type: "Measure It", q: "Panel math: a load that runs 3 hours or more counts as continuous, and its breaker and conductors get sized at 125% of the load. A continuous load pulls 16 amps. What's the smallest standard breaker that can carry it?",
+            options: ["15-amp — it only trips if the load runs long", "25-amp — continuous loads always round up two sizes", "20-amp — 16 x 125% lands exactly on 20", "30-amp — continuous loads get doubled"], answer: 2,
+            why: "16 x 1.25 = 20 amps, so a 20-amp breaker is the minimum — the 125% factor (NEC 210.19) keeps a breaker that runs for hours from cooking at its trip point. A 15-amp can't even carry the raw 16-amp load, and jumping to 30 oversizes the protection past what the conductors were sized for." }
         ]
         },
         {
@@ -1052,7 +1100,13 @@
             why: "Where an air gap isn't used, the high loop — hose secured up under the countertop — is the accepted backflow protection (IRC P2717). A low, straight hose lets a backed-up sink drain straight into the dishwasher." },
           { type: "Name the Tool", q: "Specific step: you're cutting the 3/8-in copper supply to length for the dishwasher elbow. Which of these makes the cut?",
             options: ["A tubing cutter rotated around the pipe — it scores and parts the copper square without crushing it", "A hacksaw with a fine-tooth blade", "A reciprocating saw with a metal blade", "A pair of aviation snips"], answer: 0,
-            why: "A tubing cutter leaves a square, round cut that a compression ferrule can seal on. A hacksaw leaves the tube out-of-round and full of filings, snips crush it flat, and a reciprocating saw is demolition, not plumbing." }
+            why: "A tubing cutter leaves a square, round cut that a compression ferrule can seal on. A hacksaw leaves the tube out-of-round and full of filings, snips crush it flat, and a reciprocating saw is demolition, not plumbing." },
+          { type: "Code Check", q: "No air-gap fitting on this install, so the drain hose takes the high-loop route. Where does the drain have to tie in at the sink?",
+            options: ["Downstream of the trap, so trap water can never reach the dishwasher", "Into the disposal inlet or the sink tailpiece — on the sink side of the trap, never downstream of it", "Into the vent stack, above the sink's flood rim", "Straight into the branch drain under the floor"], answer: 1,
+            why: "The dishwasher drain connects above the trap — disposal inlet or sink tailpiece — so the trap's water seal stands between the sewer and the machine. Tie in downstream of the trap and you've given sewer gas and drain water a straight path into the tub, high loop or not." },
+          { type: "Measure It", q: "You tape the under-counter opening at 34-1/4 in high. The unit's height adjusts from 33-7/8 in with the feet all the way down to 34-5/8 in. Does it slide in — and how much leveling room do you have?",
+            options: ["It doesn't fit — the unit is 1/8 in too tall even at its lowest setting", "It fits with a full inch to spare", "It only fits if the leveling feet come off entirely", "It fits — 3/8 in of room at the lowest setting to level it up into the opening"], answer: 3,
+            why: "34-1/4 - 33-7/8 = 3/8 in of working room — enough to slide the unit in low and level it up on its feet, which is exactly how it's meant to go. Misread the fraction and you'd swear 33-7/8 is taller than the opening, and send back a unit that fits." }
         ]
         },
         {
@@ -1067,7 +1121,13 @@
             why: "Centers land at 8, 24, 40 in — each stud adds one 16-in bay. The third stud center is 40 in. Guessing 48 assumes the first stud sits at the 16 mark, which is how lags end up buried in drywall." },
           { type: "Name the Tool", q: "Specific step: these wall cabinets will hold paint cans and power tools — real weight. Which fastening actually carries that load?",
             options: ["Lag screws driven into stud centers through pilot holes, so the threads bite solid framing", "Drywall screws run into the gypsum wherever the cabinet lands", "Toggle bolts through the drywall between studs", "Finish nails shot along the top-plate line"], answer: 0,
-            why: "Cabinet weight has to land in framing. Lag screws — or structural cabinet screws — into stud centers carry hundreds of pounds. Drywall screws in gypsum and finish nails are hanging on paper and chalk, and the cabinet comes down with the load still in it." }
+            why: "Cabinet weight has to land in framing. Lag screws — or structural cabinet screws — into stud centers carry hundreds of pounds. Drywall screws in gypsum and finish nails are hanging on paper and chalk, and the cabinet comes down with the load still in it." },
+          { type: "Measure It", q: "Garage framing runs 24 in on center, and the first stud center tapes 12 in from the corner. The cabinet run needs lags in the second and fourth studs out. Where do their centers tape?",
+            options: ["36 in and 72 in", "48 in and 96 in", "36 in and 84 in", "24 in and 60 in"], answer: 2,
+            why: "Centers land at 12, 36, 60, 84 — each stud adds one 24-in bay. Second stud: 36 in. Fourth: 84 in. The common misses are counting bays instead of studs (which lands you at 72) and assuming the first center sits at the 24 mark (which lands you at 96) — both bury lags in hollow drywall." },
+          { type: "Measure It", q: "Pilot-hole math for the 3/8-in lags going into pine studs: the pilot for the threaded portion should run about 70% of the shank diameter. What bit do you chuck up?",
+            options: ["3/8 in — match the shank exactly", "1/4 in — the closest standard bit to 70% of 3/8 in", "1/8 in — smaller is always safer", "7/16 in — a clearance hole, so the lag slides in easy"], answer: 1,
+            why: "0.70 x 3/8 in = 0.2625 in, and the 1/4-in bit (0.25 in) is the closest standard size — the threads bite fully without the stud splitting. A 3/8-in pilot leaves nothing for the threads to grip, a 1/8-in pilot in framing is how lag heads twist off, and a clearance hole holds nothing at all." }
         ]
         },
         {
@@ -1082,7 +1142,13 @@
             why: "Hollow-wall anchors spread the load behind the drywall and are rated by weight — the engineered answer when studs don't land where the mirror has to hang. Screws and nails in bare gypsum pull straight out, and adhesive alone gives no adjustment and no warning before it lets go." },
           { type: "Measure It", q: "Design rule: a vanity mirror should never be wider than the vanity, and it usually stops a few inches short on each side. The vanity is 60 in wide and the mirror is 56 in. Centered, how much vanity shows on each side of the mirror?",
             options: ["2 in on each side", "4 in on each side", "1 in on each side", "None — a 56-in mirror overhangs a 60-in vanity"], answer: 0,
-            why: "(60 − 56) ÷ 2 = 2 in per side. A mirror wider than the vanity looks wrong and catches splash past the counter edge; a couple of inches of reveal on each side is the standard proportion." }
+            why: "(60 − 56) ÷ 2 = 2 in per side. A mirror wider than the vanity looks wrong and catches splash past the counter edge; a couple of inches of reveal on each side is the standard proportion." },
+          { type: "Measure It", q: "This client is tall, so the centerline target moves up to 60 in. The mirror is 30 in tall. The top of the backsplash sits at 42 in, and you want the mirror's bottom edge at least 4 in above the backsplash. Where does the bottom edge land — and does it clear?",
+            options: ["45 in — clears the backsplash by exactly 4 in", "48 in — clears it by 6 in", "42 in — it lands right on the backsplash", "45 in — only 3 in above the backsplash, 1 in short; bump the centerline to 61 in"], answer: 3,
+            why: "60 - 15 (half the mirror's height) = a 45-in bottom edge, and 45 - 42 = 3 in above the backsplash — one inch short of the 4-in reveal you wanted. Raising the centerline 1 in, to 61 in, puts the bottom edge at 46 in and buys the full clearance. Two subtractions — and the second one is the one people skip." },
+          { type: "Code Check", q: "The mirror gets bedded in adhesive as well as clipped. Why does the tube have to be mirror-rated mastic instead of the construction adhesive already on the truck?",
+            options: ["Standard construction adhesive's solvents eat through the mirror's silver backing — black spots creep in from the edges; mirror mastic is made not to attack it", "Construction adhesive is too weak for anything over 10 lb", "Mirror mastic dries clear, and construction adhesive dries yellow", "Any adhesive at all voids the mirror's fire rating"], answer: 0,
+            why: "Mirror backing is a thin silvering layer, and the solvents in general construction adhesive dissolve it — the black edge-creep shows up months later and can't be undone. Mirror mastic is formulated to be backing-safe. The clips still carry the mechanical load; the mastic is never the only thing holding glass over a sink." }
         ]
         },
         {
@@ -1097,7 +1163,13 @@
             why: "IRC R310 sets three separate tests: 5.7 sq ft of clear opening, a minimum 24-in clear height, and a minimum 20-in clear width. A long, skinny opening can pass on area and fail on shape — because a person has to fit through it, not just air." },
           { type: "Name the Tool", q: "Specific step: before the new unit goes in the hole, the rough sill gets prepped so any water that finds its way in drains back outside instead of into the wall. What does that prep look like?",
             options: ["A sloped sill pan or flashing tape on the sill, lapped so water runs out over the exterior face", "A heavy bead of caulk across the sill to dam the water back", "Nothing — the expanding foam seals the whole opening", "A strip of felt laid flat on the sill for cushion"], answer: 0,
-            why: "Window flashing works like shingles: sill pan or tape first, lapped to shed water out. Caulk dams trap water inside the wall, and foam is an air seal, not waterproofing — it's the last line, never the first." }
+            why: "Window flashing works like shingles: sill pan or tape first, lapped to shed water out. Caulk dams trap water inside the wall, and foam is an air seal, not waterproofing — it's the last line, never the first." },
+          { type: "Code Check", q: "This bedroom's egress window is a grade floor opening — it opens right at ground level outside. What's the minimum clear opening for THIS window?",
+            options: ["5.7 sq ft — one number for every egress window", "5.0 sq ft — grade floor openings get the smaller minimum", "5.0 sq ft — but only if the sill is under 36 in", "4.4 sq ft — grade openings are exempt from the area rule"], answer: 1,
+            why: "IRC R310.2.1's exception drops the minimum to 5.0 sq ft for grade floor and below-grade openings — a rescuer standing at ground level doesn't need the full 5.7. The 24-in minimum height and 20-in minimum width still apply, and every above-grade bedroom window still owes the full 5.7." },
+          { type: "Measure It", q: "Check the whole package on a candidate unit: the sill tapes 46 in off the floor, the clear opening is 5.9 sq ft, 26 in high, 23 in wide. Area, height, and width all pass. Does the window?",
+            options: ["Yes — if area, height, and width pass, the window passes", "No — the width needs to be a 24-in minimum", "No — the sill is 2 in over the 44-in maximum", "Yes — sill height only matters on basement windows"], answer: 2,
+            why: "The sill cap is 44 in (IRC R310.2.2) — a firefighter in gear, or a kid half-asleep, has to get over it. 46 - 44 = 2 in too high, and passing the other three tests doesn't buy it back. This is the miss that survives a casual check, because everything else on the ticket looks green." }
         ]
         },
         {
@@ -1112,7 +1184,13 @@
             why: "IRC R302.5.1 calls for a 20-minute rated door — or the 1-3/8-in solid wood or steel equivalent — between the garage and living space, and it has to be self-closing so it can't stand open. The point is time: minutes for people to get out before a garage fire and its fumes reach the bedrooms." },
           { type: "Name the Tool", q: "Specific step: the hinges on the new slab need mortises cut so each leaf sits flush with the slab edge — a proud hinge binds the door. Which of these cuts a clean, flat-bottomed mortise by hand?",
             options: ["A sharp bevel-edge chisel, worked across the grain after the outline is scored", "A reciprocating saw with a fine blade", "A belt sander held on edge", "A drywall rasp"], answer: 0,
-            why: "The chisel — or a router with a hinge template — is the mortising tool: score the outline, pare across the grain to depth, and the leaf drops in flush. Saws and sanders can't hold a flat bottom at an exact shallow depth, and a rasp just tears the edge up." }
+            why: "The chisel — or a router with a hinge template — is the mortising tool: score the outline, pare across the grain to depth, and the leaf drops in flush. Saws and sanders can't hold a flat bottom at an exact shallow depth, and a rasp just tears the edge up." },
+          { type: "Code Check", q: "You tape the clearance between the door edge and the frame on this 20-minute door: 3/16 in up the strike side. Pass or fail?",
+            options: ["Passes — anything under 1/4 in is a standard reveal", "Passes — 3/16 in is the listed clearance for rated doors", "Fails — fire-door edge clearance maxes out at 1/8 in", "Fails — but only gaps at the head jamb count"], answer: 2,
+            why: "NFPA 80 caps the gap between a fire door and its frame at 1/8 in — the rating was tested with that gap, and a bigger one lets flame and hot gas through early. A 3/16-in reveal is fine on a closet door and a fail on a rated one: same tape, different rule." },
+          { type: "Measure It", q: "The frame opening tapes 36-1/4 in between the jambs. The slab is 35-7/8 in wide. Run the total clearance — and check it against the fire door's 1/8-in-per-side maximum.",
+            options: ["1/4 in total — 1/8 per side, passes exactly", "3/8 in total — and 3/16 per side is within the rated allowance", "1/2 in total — 1/4 per side, fails", "3/8 in total — 3/16 per side, over the maximum; this slab is too narrow for the frame"], answer: 3,
+            why: "36-1/4 - 35-7/8 = 3/8 in of total clearance, split across two sides = 3/16 in per side — past NFPA 80's 1/8-in cap. On a plain passage door you'd shim the stops and move on; on the garage fire separation, that gap is part of the rating, and this slab doesn't make it." }
         ]
         }
       ];
@@ -1129,8 +1207,8 @@
       /* ================= Difficulty levels ================= */
       var LEVELS = {
         trainee:    { name: "Trainee",           tag: "Easy",   tries: 2, first: 100, second: 50, bonus: 50,  streakBonus: 15, showSpec: true,  timeLimit: 0,  pool: [0, 1, 2] },
-        journeyman: { name: "Journeyman",        tag: "Medium", tries: 2, first: 150, second: 75, bonus: 75,  streakBonus: 20, showSpec: false, timeLimit: 90, pool: [1, 2] },
-        master:     { name: "Master Contractor", tag: "Hard",   tries: 1, first: 200, second: 0,  bonus: 100, streakBonus: 25, showSpec: false, timeLimit: 60, pool: [2] }
+        journeyman: { name: "Journeyman",        tag: "Medium", tries: 2, first: 150, second: 75, bonus: 75,  streakBonus: 20, showSpec: false, timeLimit: 90, pool: [2, 3, 4] },
+        master:     { name: "Master Contractor", tag: "Hard",   tries: 1, first: 200, second: 0,  bonus: 100, streakBonus: 25, showSpec: false, timeLimit: 60, pool: [3, 4] }
       };
       var LEVEL_ORDER = ["trainee", "journeyman", "master"];
       var currentLevel = "trainee";
@@ -1888,8 +1966,9 @@
            pass status, and the unlocked next level */
         saveCompletedLevel(false);
         renderLevels();
-        document.getElementById("finalRank").textContent = rankFor(state.score) + (rankFor(state.score) === "Trainee" ? "" : " Contractor");
-        if (rankFor(state.score) === "Journeyman") document.getElementById("finalRank").textContent = "Journeyman Contractor";
+        /* The badge names the level actually played — "[level] Question" (e.g. "Master
+           Question" on a Master Contractor run) — not the performance rank. */
+        document.getElementById("finalRank").textContent = LEVELS[state.level].name.split(" ")[0] + " Question";
         document.getElementById("finalMsg").textContent =
           state.placedCount === JOBS.length ? "Every item landed in the right room. That's a clean punch list."
           : state.placedCount >= 10 ? "Solid work — a few placements to brush up on. Re-read the work-order clues, check the standard dimensions in the menu, and run it again."
