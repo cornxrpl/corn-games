@@ -747,8 +747,6 @@
               <tr><td>Overall accuracy</td><td id="endAcc">—</td></tr>
             </table>
             <button class="btn" id="againBtn">Run It Again — New Jobs Order</button>
-            <button class="btn secondary" id="homeBtn" style="margin-top:10px">Back to Home Screen — Change Level</button>
-            <button class="btn secondary" id="exitEndBtn" type="button" style="margin-top:10px">Exit — Back to Title Screen</button>
           </div>
         </section>
 
@@ -2005,7 +2003,6 @@
         updateResumeUI();
         window.scrollTo({ top: 0 });
       }
-      document.getElementById("homeBtn").addEventListener("click", goHomeFromEnd);
       document.getElementById("simHomeBtn").addEventListener("click", goHomeFromEnd);
 
       /* ================= Back to Home Screen (with save) ================= */
@@ -2117,7 +2114,6 @@
       }
       document.getElementById("exitGameBtn").addEventListener("click", openExitConfirm);
       document.getElementById("homeExitTitleBtn").addEventListener("click", openExitConfirm);
-      document.getElementById("exitEndBtn").addEventListener("click", openExitConfirm);
       document.getElementById("exitCancelBtn").addEventListener("click", function(){
         exitConfirm.hidden = true;
       });
