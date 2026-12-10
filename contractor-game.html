@@ -90,7 +90,7 @@
       .reset-btn{ border-color:var(--bad); color:var(--bad); }
 
       /* ---------- Sticky top bar (Corn Games site only) ---------- */
-      /* One bar that lives outside every screen, so Back to menu + Save are pinned to the very top of the title screen, Home Screen, game screen, bonus questions, and scorecard alike — always visible without scrolling. It starts hidden and is only unhidden on corn-games.vercel.app by the gate script (body gets .corn-host there). Off the Corn Games site, the Home Screen carries its own always-visible Back to menu exit button instead (see .home-exit). */
+      /* One bar that lives outside every screen, so Back to title screen + Save are pinned to the very top of the title screen, Home Screen, game screen, bonus questions, and scorecard alike — always visible without scrolling. It starts hidden and is only unhidden on corn-games.vercel.app by the gate script (body gets .corn-host there). Off the Corn Games site, the Home Screen carries its own always-visible Back to menu exit button instead (see .home-exit). */
       .top-bar{
         position:sticky; top:0; z-index:35;
         display:flex; align-items:center; gap:10px;
@@ -429,12 +429,12 @@
         });
       })();
     </script>
-    <!-- Sticky top bar: Back to menu + Save, pinned to the very top of EVERY screen (title, Home, game, bonus questions, scorecard). Starts hidden — the gate script below the title screen unhides it only on corn-games.vercel.app. -->
+    <!-- Sticky top bar: Back to title screen + Save, pinned to the very top of EVERY screen (title, Home, game, bonus questions, scorecard). Starts hidden — the gate script below the title screen unhides it only on corn-games.vercel.app. -->
     <div class="top-bar" id="topBar" hidden role="region" aria-label="Menu and save">
-      <a class="top-bar-btn" id="topMenuBtn" href="/">
+      <button class="top-bar-btn" id="topMenuBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        Back to menu
-      </a>
+        Back to title screen
+      </button>
       <span class="spacer"></span>
       <button class="top-bar-btn save" id="topSaveBtn" type="button">Save</button>
     </div>
@@ -449,7 +449,7 @@
         <button class="enter-sim-btn" id="enterSimBtn" type="button">Enter Simulator</button>
       </section>
       <script>
-        /* The sticky top bar (Back to menu + Save) shows only on the Corn Games site — never on the
+        /* The sticky top bar (Back to title screen + Save) shows only on the Corn Games site — never on the
            Muse preview or anywhere else. This gate unhides the bar and tags the body .corn-host so the
            HUD and the centered title art leave room for it. The Home Screen's own exit button
            (#homeExitBtn) is NOT gated: it shows on every host, and on the Corn Games site itself its
@@ -672,14 +672,26 @@
       </div>
     </div>
 
-    <!-- Back-to-menu confirmation (mid-game exit to the Corn Games hub) -->
+    <!-- Back-to-title-screen confirmation (mid-game, from the sticky top bar) -->
     <div class="confirm-overlay" id="menuConfirm" hidden role="dialog" aria-modal="true" aria-labelledby="menuTitle" aria-describedby="menuText">
       <div class="confirm-card">
-        <h2 id="menuTitle">Back to Menu?</h2>
-        <p id="menuText">Are you sure? <b>Your progress will be saved</b> on this device — your level, current job, score, streak, and accuracy — before you leave for the Corn Games menu, so you can pick up right where you left off when you come back.</p>
+        <h2 id="menuTitle">Back to Title Screen?</h2>
+        <p id="menuText">Are you sure? <b>Your progress will be saved</b> on this device — your level, current job, score, streak, and accuracy — before you go back to the title screen, so you can pick up right where you left off when you come back.</p>
         <div class="btn-row">
           <button class="btn secondary" id="menuCancelBtn" type="button">Cancel — Keep Playing</button>
-          <button class="btn" id="menuConfirmBtn" type="button">Save &amp; Go to Menu</button>
+          <button class="btn" id="menuConfirmBtn" type="button">Save &amp; Go to Title Screen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Play All Games confirmation (hamburger menu exit to the Corn Games hub, save first) -->
+    <div class="confirm-overlay" id="gamesConfirm" hidden role="dialog" aria-modal="true" aria-labelledby="gamesTitle" aria-describedby="gamesText">
+      <div class="confirm-card">
+        <h2 id="gamesTitle">Play All Games?</h2>
+        <p id="gamesText">Before you head to the Corn Games site, <b>your progress will be saved</b> on this device — your level, current job, score, streak, accuracy, and saved level records — so you can pick up right where you left off when you come back.</p>
+        <div class="btn-row">
+          <button class="btn secondary" id="gamesCancelBtn" type="button">Cancel — Keep Playing</button>
+          <button class="btn" id="gamesConfirmBtn" type="button">Save &amp; Play All Games</button>
         </div>
       </div>
     </div>
@@ -725,6 +737,7 @@
       </div>
       <button class="btn secondary" id="restartBtn">Restart Game</button>
       <button class="btn secondary reset-btn" id="resetProgressBtnMenu" type="button">Reset All Progress</button>
+      <button class="btn blue" id="playAllGamesBtn" type="button">Play All Games</button>
 
       <h3>How To Play</h3>
       <ol>
@@ -1469,7 +1482,8 @@
         timerId = setInterval(function(){
           if (drawer.classList.contains("open")) return; /* clock pauses while the menu is open */
           if (!document.getElementById("leaveConfirm").hidden) return; /* and while the Back to Home prompt is open */
-          if (!document.getElementById("menuConfirm").hidden) return; /* and while the Back to Menu prompt is open */
+          if (!document.getElementById("menuConfirm").hidden) return; /* and while the Back to Title Screen prompt is open */
+          if (!document.getElementById("gamesConfirm").hidden) return; /* and while the Play All Games prompt is open */
           if (!document.getElementById("resetConfirm").hidden) return; /* and while the Reset prompt is open */
           if (!document.getElementById("exitConfirm").hidden) return; /* and while the Exit prompt is open */
           timeLeft--;
@@ -1786,7 +1800,7 @@
         window.scrollTo({ top: 0 });
       });
 
-      /* ================= Back to Menu (Corn Games hub, with save) ================= */
+      /* ================= Back to Title Screen (sticky top bar, with save) ================= */
       var menuConfirm = document.getElementById("menuConfirm");
       document.getElementById("menuCancelBtn").addEventListener("click", function(){
         menuConfirm.hidden = true;
@@ -1797,17 +1811,69 @@
       document.addEventListener("keydown", function(e){
         if (e.key === "Escape") menuConfirm.hidden = true;
       });
+      function showTitleScreen(){
+        stopTimer();
+        document.getElementById("gameUI").hidden = true;
+        document.getElementById("homeScreen").hidden = true;
+        document.getElementById("titleScreen").style.display = "";
+        window.scrollTo({ top: 0 });
+      }
       document.getElementById("menuConfirmBtn").addEventListener("click", function(){
         saveProgress(); /* same save as Back to Home — the run resumes from the Home Screen next visit */
         persistUnlocked();
         menuConfirm.hidden = true;
-        window.location.href = "/";
+        showTitleScreen();
+      });
+
+      /* ================= Play All Games (hamburger menu exit to the Corn Games hub) ================= */
+      /* Saves progress first whenever there is a run or saved progress to save, then
+         leaves for the Corn Games website. On the Corn Games site itself the hub is
+         the site root; anywhere else it is the full hub address. */
+      var gamesConfirm = document.getElementById("gamesConfirm");
+      var HUB_URL = window.location.hostname === "corn-games.vercel.app" ? "/" : "https://corn-games.vercel.app/";
+      function hasProgressToSave(){
+        var inGame = !document.getElementById("gameUI").hidden;
+        if (inGame && state && state.phase !== "finished") return true; /* a run in progress */
+        if (loadSave()) return true; /* a saved run waiting to resume */
+        return LEVEL_ORDER.some(function(k){ return !!levelProgress[k]; }); /* completed-level records */
+      }
+      function saveThenGoToAllGames(){
+        if (state && state.phase === "finished"){
+          saveCompletedLevel(true);
+          renderLevels();
+        } else {
+          saveProgress();
+        }
+        persistLevelProgress();
+        persistUnlocked();
+        window.location.href = HUB_URL;
+      }
+      document.getElementById("playAllGamesBtn").addEventListener("click", function(){
+        closeMenu();
+        if (hasProgressToSave()){
+          gamesConfirm.hidden = false;
+        } else {
+          window.location.href = HUB_URL; /* nothing to save — straight to the hub */
+        }
+      });
+      document.getElementById("gamesCancelBtn").addEventListener("click", function(){
+        gamesConfirm.hidden = true;
+      });
+      gamesConfirm.addEventListener("click", function(e){
+        if (e.target === gamesConfirm) gamesConfirm.hidden = true;
+      });
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape") gamesConfirm.hidden = true;
+      });
+      document.getElementById("gamesConfirmBtn").addEventListener("click", function(){
+        gamesConfirm.hidden = true;
+        saveThenGoToAllGames();
       });
 
       /* ================= Exit to Title Screen (with save) ================= */
       /* The Exit button sits on every screen except the title screen — Home Screen,
          the game HUD (game screen and bonus questions), and the scorecard — and shows
-         on every host. It is separate from Back to menu: Exit saves progress first,
+         on every host. It is separate from Back to title screen in the top bar: Exit saves progress first,
          then returns to THIS game's title screen, never to the Corn Games website. */
       var exitConfirm = document.getElementById("exitConfirm");
       function openExitConfirm(){
@@ -1846,15 +1912,16 @@
       });
 
       /* ================= Sticky top bar (Corn Games site only) ================= */
-      /* Back to menu (the sticky top bar is the only one): mid-run it asks first and
-         saves; on the title screen, Home Screen, and scorecard it follows the link
-         straight to the hub (a finished level's result is already auto-saved). */
-      document.getElementById("topMenuBtn").addEventListener("click", function(e){
+      /* Back to title screen: mid-run it asks first and saves; on the title screen,
+         Home Screen, and scorecard it goes straight back to the title screen
+         (a finished level's result is already auto-saved). */
+      document.getElementById("topMenuBtn").addEventListener("click", function(){
         var inGame = !document.getElementById("gameUI").hidden;
         if (inGame && state && state.phase !== "finished"){
-          e.preventDefault();
           closeMenu();
           menuConfirm.hidden = false;
+        } else {
+          showTitleScreen();
         }
       });
       /* Save: on the scorecard it saves the finished level's result (same as the
