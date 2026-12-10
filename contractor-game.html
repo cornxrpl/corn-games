@@ -187,6 +187,11 @@
       .sim-complete > b{ font-family:"Barlow Condensed",sans-serif; font-size:2rem; line-height:1.05; display:block; }
       .sim-complete p{ margin:6px 0 0; }
       .sim-complete .btn{ margin-top:14px; }
+      /* Failed run on the scorecard: replaces both congratulations boxes — a failed run never congratulates. */
+      .sorry-banner{ background:var(--bad-soft); border:2px solid var(--bad); border-radius:11px; padding:18px 16px; margin:14px 0; }
+      .sorry-banner > b{ font-family:"Barlow Condensed",sans-serif; font-size:2rem; line-height:1.05; display:block; }
+      .sorry-banner p{ margin:6px 0 0; }
+      .sorry-banner .btn-row{ margin-top:14px; }
 
       /* ---------- HUD ---------- */
       .hud{
@@ -697,6 +702,14 @@
               <b>Congratulations — You Completed the Contractor Simulator!</b>
               <p id="simCongratsText"></p>
               <button class="btn blue" id="simHomeBtn" type="button">Back to Home</button>
+            </div>
+            <div class="sorry-banner" id="sorryBanner" hidden>
+              <b>Sorry — You Did Not Pass</b>
+              <p id="sorryText"></p>
+              <div class="btn-row">
+                <button class="btn" id="sorryRetryBtn" type="button">Retry Level</button>
+                <button class="btn secondary" id="sorryTitleBtn" type="button">Back to Title Screen</button>
+              </div>
             </div>
             <div class="pass-card" id="passCard">
               <div class="pass-card-head"><b>Pass Bar — 70% to Pass</b><span class="pass-status" id="passStatus">—</span></div>
@@ -1809,18 +1822,36 @@
         var isFinalLevel = state.level === LEVEL_ORDER[LEVEL_ORDER.length - 1];
         var levelCongratsEl = document.getElementById("levelCongrats");
         var simCongratsEl = document.getElementById("simCongrats");
-        if (isFinalLevel){
+        var sorryBannerEl = document.getElementById("sorryBanner");
+        if (!passed){
+          /* A failed run never shows a congratulations message — on any level. Instead:
+             the sorry banner, with a retry of the whole level or a trip back to the title screen. */
+          levelCongratsEl.hidden = true;
+          simCongratsEl.hidden = true;
+          sorryBannerEl.hidden = false;
+          var liFail = LEVEL_ORDER.indexOf(state.level);
+          var nextFailKey = liFail < LEVEL_ORDER.length - 1 ? LEVEL_ORDER[liFail + 1] : null;
+          var sorryMsg = "Sorry, you did not pass " + LEVELS[state.level].name + ". You scored " + fmtPts(state.score) + " pts — " + fmtPts(passScore - state.score) + " pts short of the " + fmtPts(passScore) + "-pt pass bar (70% of the " + fmtPts(maxScore) + "-pt max).";
+          if (nextFailKey && !unlocked[nextFailKey]) sorryMsg += " " + LEVELS[nextFailKey].name + " stays locked until you clear the pass bar.";
+          sorryMsg += " Review How To Play and the clue-reading tips in the menu, then take another run at it.";
+          document.getElementById("sorryText").textContent = sorryMsg;
+          var srb = document.getElementById("sorryRetryBtn");
+          srb.textContent = "Retry " + LEVELS[state.level].name;
+          srb.onclick = function(){ currentLevel = state.level; renderLevels(); restart(); };
+          document.getElementById("sorryTitleBtn").onclick = function(){ showTitleScreen(); };
+        } else if (isFinalLevel){
+          sorryBannerEl.hidden = true;
           levelCongratsEl.hidden = true;
           simCongratsEl.hidden = false;
           document.getElementById("simCongratsText").textContent =
             "You finished all 13 work orders on the " + LEVELS[state.level].name + " level — the toughest run in the simulator — and completed the full Contractor Simulator. Final score: " + fmtPts(state.score) + " pts. Head back to Home to run it again or change levels.";
         } else {
+          sorryBannerEl.hidden = true;
           simCongratsEl.hidden = true;
           levelCongratsEl.hidden = false;
           document.getElementById("levelCongratsTitle").textContent = "Congratulations — " + LEVELS[state.level].name + " Level Complete!";
           document.getElementById("levelCongratsText").textContent =
-            "You completed the " + LEVELS[state.level].name + " level — all 13 work orders are done. " +
-            (passed ? "Great work clearing this level." : "You finished the level — check the pass bar below to see what it takes to unlock the next one.");
+            "You completed the " + LEVELS[state.level].name + " level — all 13 work orders are done. Great work clearing this level.";
         }
         var li = LEVEL_ORDER.indexOf(state.level);
         var banner = document.getElementById("unlockBanner");
@@ -1837,12 +1868,10 @@
           banner.hidden = false;
           failBanner.hidden = true;
         } else if (!passed && hasNext && !unlocked[nextKey]){
-          document.getElementById("failText").textContent = "You finished the run but didn't pass " + LEVELS[state.level].name + " — " + fmtPts(state.score) + " pts is below the " + fmtPts(passScore) + "-pt pass bar (70% of " + fmtPts(maxScore) + "). " + LEVELS[nextKey].name + " stays locked. Retry this level and clear the pass bar to unlock it.";
-          var rlb = document.getElementById("retryLevelBtn");
-          rlb.textContent = "Retry " + LEVELS[state.level].name + " →";
-          rlb.onclick = function(){ restart(); };
+          /* The sorry banner above carries the did-not-pass message, the locked-level
+             note, and the retry button for every failed run — no second fail banner. */
           banner.hidden = true;
-          failBanner.hidden = false;
+          failBanner.hidden = true;
         } else if (passed && hasNext && unlocked[nextKey]){
           /* Already unlocked on an earlier pass — no new unlock to announce */
           banner.hidden = true;
