@@ -502,6 +502,33 @@
         }
       }
 
+      /* Shorter landscape viewports (iPad landscape, ~880px tall and under — the desktop-height
+         fit above was verified at 900px): compress the work-order column harder so the full
+         Install It button is always on screen in the plain play state, before any feedback
+         clamps kick in. The column gets a little wider (fewer wrapped lines in the ticket and
+         spec text — the floor plan is height-scaled and has width to spare), the ticket and
+         spec type step down, and the room buttons, gaps, and Install It all slim down. */
+      @media (orientation: landscape) and (min-width: 900px) and (max-height: 880px){
+        #gameUI .layout{ grid-template-columns:420px 1fr; margin-top:6px; gap:10px; }
+        #gameUI .hud{ padding:5px 10px; }
+        #workCard{ padding:8px 10px; }
+        #workCard .wo-top{ margin-bottom:2px; }
+        #workCard .wo-tag{ padding:2px 9px; font-size:.82rem; }
+        #workCard .progress{ height:7px; margin:1px 0 4px; }
+        #playArea > p:first-of-type{ font-size:.86rem; }
+        #workCard .item-name{ font-size:1.4rem; margin-bottom:2px; }
+        #workCard .item-desc{ font-size:.86rem; line-height:1.28; margin-bottom:5px; }
+        #workCard .spec{ padding:6px 8px; font-size:.83rem; line-height:1.28; margin-bottom:6px; gap:8px; }
+        #workCard .spec svg{ width:16px; height:16px; }
+        #workCard h3{ font-size:1.02rem; }
+        #placeHead + p{ font-size:.86rem !important; margin-bottom:4px !important; }
+        #workCard .room-grid{ gap:5px; margin-bottom:6px; }
+        #workCard .room-btn{ min-height:38px; padding:4px 5px; font-size:.9rem; line-height:1.1; }
+        #workCard .room-btn small{ font-size:.68rem; }
+        #workCard .btn{ min-height:40px; padding:7px 12px; }
+        #workCard .feedback{ margin-top:6px; padding:8px 10px; }
+      }
+
       @media (prefers-reduced-motion: reduce){
         *{ transition:none !important; }
       }
