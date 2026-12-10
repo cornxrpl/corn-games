@@ -453,6 +453,29 @@
         #playArea:has(#bonusFeedback.show) #feedback{ display:none; }
         #playArea:has(#bonusFeedback.show) .opt-grid{ display:none; }
 
+        /* Feedback visible: the message must never clip. The description and specs above it
+           have already been read, so they clamp to two lines, the progress bar and the
+           "Install this:" label give up their rows, and the room buttons slim down — that
+           frees enough column height for the full message (wrong room, correct, bonus). */
+        #workCard .feedback{ line-height:1.35; }
+        #playArea:has(#feedback.show) .progress,
+        #playArea:has(#feedback.show) > p:first-of-type{ display:none; }
+        #playArea:has(#feedback.show) .item-desc,
+        #playArea:has(.bonus.show) .item-desc{
+          display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+        }
+        #playArea:has(#feedback.show) .spec span{
+          display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+        }
+        #playArea:has(#feedback.show) .room-btn{ min-height:40px; }
+        /* Terminal feedback ("Out of tries" / "Time's up" — kind "info"): the job is over,
+           so the room picker and Install It swap out entirely. The full message — it repeats
+           the whole job description — and the Next Job button below it always fit. */
+        #playArea:has(#feedback.show.info) #placeHead,
+        #playArea:has(#feedback.show.info) #placeHead + p,
+        #playArea:has(#feedback.show.info) .room-grid,
+        #playArea:has(#feedback.show.info) #installBtn{ display:none; }
+
         /* Floor plan scaled to the available height */
         .plan-card{ display:flex; flex-direction:column; padding:10px 12px; overflow:hidden; }
         .plan-head{ padding:0 2px 4px; }
@@ -460,6 +483,18 @@
         .plan-hint{ font-size:.88rem; padding:0 2px 6px; }
         .plan-scroll{ flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:6px; }
         svg.plan{ height:100%; width:auto; max-width:100%; min-height:0; }
+      }
+
+      /* Short landscape viewports (smaller iPads, ~860px tall and under): during the bonus
+         the spec sheet has done its job — placement is finished — so it gives up its space,
+         and once the bonus is answered its question clamps to three lines. Together with the
+         clamps above, every feedback state keeps its full message and the Next Job button
+         on screen. Taller landscape screens keep the fuller layout. */
+      @media (orientation: landscape) and (min-width: 900px) and (max-height: 860px){
+        #playArea:has(.bonus.show) .spec{ display:none; }
+        #playArea:has(#bonusFeedback.show) .bonus .q{
+          display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;
+        }
       }
 
       @media (prefers-reduced-motion: reduce){
