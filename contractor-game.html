@@ -1261,7 +1261,13 @@
             : "Finish a level and your best score, accuracy, and pass status are saved on this device — they'll still be here when you come back.";
         }
         if (contBtn){
-          if (anyPassed || anyRecord){
+          /* A saved mid-run is the ONLY way back in: while one exists, the
+             "Resume at [level] — Next Unlocked Level" button stays hidden for
+             every level (Trainee, Journeyman, Master Contractor) so the player
+             only sees the Saved Run card. It comes back once the saved run is
+             finished or discarded (both clear the save, then re-render here). */
+          var hasSavedRun = !!loadSave();
+          if ((anyPassed || anyRecord) && !hasSavedRun){
             var target = nextResumeLevel();
             var allPassed = LEVEL_ORDER.every(function(k){ return effectivelyPassed(k); });
             contBtn.hidden = false;
@@ -1348,12 +1354,19 @@
         var save = loadSave();
         var card = document.getElementById("resumeCard");
         var startBtn = document.getElementById("startSimBtn");
+        var contBtn = document.getElementById("continueNextBtn");
         if (!save){
           card.hidden = true;
           startBtn.textContent = "Start Simulator";
           syncStartBtn();
+          /* No saved run: the "Resume at [level]" button belongs back on the
+             Home Screen — re-render the progress block to restore it. */
+          renderProgressHome();
           return;
         }
+        /* Saved run exists: it is the only option — keep the "Resume at
+           [level] — Next Unlocked Level" button hidden alongside the card. */
+        if (contBtn) contBtn.hidden = true;
         var s = save.state;
         var acc = s.totalGuesses ? Math.round(s.correctGuesses / s.totalGuesses * 100) + "% accuracy" : "no guesses yet";
         document.getElementById("resumeDetail").textContent =
