@@ -96,6 +96,36 @@
       .back-games-btn:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
       .back-games-btn svg{ width:20px; height:20px; flex:none; }
       .back-games-btn[hidden]{ display:none; }
+      /* Every "Back to menu" control carries .corn-menu-link and starts hidden — the gate script shows them all, on every screen, only on the Corn Games site. !important so the hidden state beats the flex/block display of the button styles. */
+      .corn-menu-link[hidden]{ display:none !important; }
+      .end-menu-btn{ display:block; text-align:center; text-decoration:none; margin-top:10px; }
+      .reset-btn{ border-color:var(--bad); color:var(--bad); }
+
+      /* ---------- Sticky top bar (Corn Games site only) ---------- */
+      /* One bar that lives outside every screen, so Back to menu + Save are pinned to the very top of the title screen, Home Screen, game screen, bonus questions, and scorecard alike — always visible without scrolling. It starts hidden and is only unhidden on corn-games.vercel.app by the gate script (body gets .corn-host there). */
+      .top-bar{
+        position:sticky; top:0; z-index:35;
+        display:flex; align-items:center; gap:10px;
+        background:var(--blue-dark); color:#fff;
+        padding:8px 12px; box-shadow:var(--shadow);
+      }
+      .top-bar[hidden]{ display:none !important; }
+      .top-bar .spacer{ flex:1; }
+      .top-bar-btn{
+        min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        border-radius:10px; border:2px solid rgba(255,255,255,.55);
+        background:rgba(255,255,255,.14); color:#fff; font-weight:700; font-size:1rem;
+        padding:8px 16px; text-decoration:none; white-space:nowrap;
+      }
+      .top-bar-btn:active{ transform:scale(.97); }
+      .top-bar-btn:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+      .top-bar-btn svg{ width:20px; height:20px; flex:none; }
+      .top-bar-btn.save{ background:var(--accent); color:var(--accent-ink); border-color:transparent; min-width:108px; }
+      .top-bar-btn.save.saved{ background:var(--good); color:#fff; }
+      /* When the bar is showing (Corn Games host), the game HUD sticks just below it instead of sliding underneath, and the centered title art leaves room for the bar's height (bar ≈ 60px). */
+      body.corn-host .hud{ top:68px; }
+      body.corn-host .title-screen{ min-height:calc(100dvh - 48px - 60px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      body.corn-host .title-art-wrap{ width:min(100%, calc((100dvh - 48px - 60px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))) * 1.5)); }
 
       /* ---------- Home screen ---------- */
       .home-screen{ max-width:780px; margin:0 auto; }
@@ -390,6 +420,15 @@
         });
       })();
     </script>
+    <!-- Sticky top bar: Back to menu + Save, pinned to the very top of EVERY screen (title, Home, game, bonus questions, scorecard). Starts hidden — the gate script below the title screen unhides it only on corn-games.vercel.app. -->
+    <div class="top-bar" id="topBar" hidden role="region" aria-label="Menu and save">
+      <a class="top-bar-btn" id="topMenuBtn" href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        Back to menu
+      </a>
+      <span class="spacer"></span>
+      <button class="top-bar-btn save" id="topSaveBtn" type="button">Save</button>
+    </div>
     <div class="wrap">
       <!-- Title screen -->
       <section class="title-screen" id="titleScreen" aria-label="Title screen">
@@ -399,19 +438,24 @@
           <button class="art-helmet art-helmet-case" type="button" tabindex="-1" aria-hidden="true"></button>
           <button class="art-start" id="artStartBtn" type="button" aria-label="Enter"></button>
         </div>
-        <a class="back-games-btn" id="backGamesBtn" href="/" hidden>
+        <a class="back-games-btn corn-menu-link" id="backGamesBtn" href="/" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           Back to menu
         </a>
       </section>
       <script>
-        /* Back to Games shows only on the Corn Games site — never on the Muse preview or anywhere else. */
-        (function () {
+        /* "Back to menu" shows only on the Corn Games site — never on the Muse preview or anywhere else.
+           Every screen's button/link carries .corn-menu-link; this gate unhides them all at once, and also
+           unhides the sticky top bar (Back to menu + Save) and tags the body .corn-host so the HUD and the
+           centered title art leave room for the bar. */
+        document.addEventListener("DOMContentLoaded", function () {
           if (window.location.hostname === "corn-games.vercel.app") {
-            var btn = document.getElementById("backGamesBtn");
-            if (btn) btn.hidden = false;
+            document.querySelectorAll(".corn-menu-link").forEach(function (el) { el.hidden = false; });
+            var topBar = document.getElementById("topBar");
+            if (topBar) topBar.hidden = false;
+            document.body.classList.add("corn-host");
           }
-        })();
+        });
       </script>
 
       <!-- Home screen -->
@@ -452,6 +496,7 @@
             <p class="progress-home-sub" id="progressHomeSub">Finish a level and your best score, accuracy, and pass status are saved on this device — they'll still be here when you come back.</p>
             <div id="progressList"></div>
             <button class="btn blue" id="continueNextBtn" type="button" hidden></button>
+            <button class="btn secondary reset-btn" id="resetProgressBtn" type="button">Reset All Progress</button>
           </div>
           <div class="resume-card" id="resumeCard" hidden>
             <b>Saved Run — Pick Up Where You Left Off</b>
@@ -463,6 +508,12 @@
           </div>
           <button class="btn home-start" id="startSimBtn" type="button">Start Simulator</button>
           <p class="home-note">Finish all 13 jobs for your scorecard — you need at least 70% of the level's max points to pass and unlock the next level up. The pass bar is shown on your scorecard. The full How To, scoring table, and standard dimensions are in the ☰ menu at the top of this screen.</p>
+          <div style="text-align:center">
+            <a class="back-games-btn corn-menu-link" href="/" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              Back to menu
+            </a>
+          </div>
         </div>
       </section>
 
@@ -479,6 +530,10 @@
         <button class="hud-home-btn" id="backHomeBtn" type="button" aria-label="Back to Home Screen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg>
           Back to Home
+        </button>
+        <button class="hud-home-btn corn-menu-link" id="backMenuBtn" type="button" aria-label="Back to menu" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          Back to menu
         </button>
         <button class="burger" id="burgerBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -574,6 +629,7 @@
             </table>
             <button class="btn" id="againBtn">Run It Again — New Jobs Order</button>
             <button class="btn secondary" id="homeBtn" style="margin-top:10px">Back to Home Screen — Change Level</button>
+            <a class="btn secondary end-menu-btn corn-menu-link" href="/" hidden>Back to menu</a>
           </div>
         </section>
 
@@ -607,6 +663,30 @@
       </div>
     </div>
 
+    <!-- Back-to-menu confirmation (mid-game exit to the Corn Games hub) -->
+    <div class="confirm-overlay" id="menuConfirm" hidden role="dialog" aria-modal="true" aria-labelledby="menuTitle" aria-describedby="menuText">
+      <div class="confirm-card">
+        <h2 id="menuTitle">Back to Menu?</h2>
+        <p id="menuText">Are you sure? <b>Your progress will be saved</b> on this device — your level, current job, score, streak, and accuracy — before you leave for the Corn Games menu, so you can pick up right where you left off when you come back.</p>
+        <div class="btn-row">
+          <button class="btn secondary" id="menuCancelBtn" type="button">Cancel — Keep Playing</button>
+          <button class="btn" id="menuConfirmBtn" type="button">Save &amp; Go to Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reset-all-progress confirmation -->
+    <div class="confirm-overlay" id="resetConfirm" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetText">
+      <div class="confirm-card">
+        <h2 id="resetTitle">Reset All Progress?</h2>
+        <p id="resetText">Are you sure? This <b>erases everything saved on this device</b>: completed levels, best scores, pass status, unlocked levels, and any run in progress. You'll start over as a Trainee. This can't be undone.</p>
+        <div class="btn-row">
+          <button class="btn secondary" id="resetCancelBtn" type="button">Cancel — Keep My Progress</button>
+          <button class="btn" id="resetConfirmBtn" type="button">Yes, Reset Everything</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Drawer -->
     <div class="scrim" id="scrim"></div>
     <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
@@ -623,6 +703,7 @@
         </label>
       </div>
       <button class="btn secondary" id="restartBtn">Restart Game</button>
+      <button class="btn secondary reset-btn" id="resetProgressBtnMenu" type="button">Reset All Progress</button>
 
       <h3>How To Play</h3>
       <ol>
@@ -1367,6 +1448,8 @@
         timerId = setInterval(function(){
           if (drawer.classList.contains("open")) return; /* clock pauses while the menu is open */
           if (!document.getElementById("leaveConfirm").hidden) return; /* and while the Back to Home prompt is open */
+          if (!document.getElementById("menuConfirm").hidden) return; /* and while the Back to Menu prompt is open */
+          if (!document.getElementById("resetConfirm").hidden) return; /* and while the Reset prompt is open */
           timeLeft--;
           paintTimer();
           if (timeLeft <= 0) onTimeUp();
@@ -1676,6 +1759,104 @@
         stopTimer();
         document.getElementById("gameUI").hidden = true;
         document.getElementById("homeScreen").hidden = false;
+        renderLevels();
+        updateResumeUI();
+        window.scrollTo({ top: 0 });
+      });
+
+      /* ================= Back to Menu (Corn Games hub, with save) ================= */
+      var menuConfirm = document.getElementById("menuConfirm");
+      document.getElementById("backMenuBtn").addEventListener("click", function(){
+        closeMenu();
+        menuConfirm.hidden = false;
+      });
+      document.getElementById("menuCancelBtn").addEventListener("click", function(){
+        menuConfirm.hidden = true;
+      });
+      menuConfirm.addEventListener("click", function(e){
+        if (e.target === menuConfirm) menuConfirm.hidden = true;
+      });
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape") menuConfirm.hidden = true;
+      });
+      document.getElementById("menuConfirmBtn").addEventListener("click", function(){
+        saveProgress(); /* same save as Back to Home — the run resumes from the Home Screen next visit */
+        persistUnlocked();
+        menuConfirm.hidden = true;
+        window.location.href = "/";
+      });
+
+      /* ================= Sticky top bar (Corn Games site only) ================= */
+      /* Back to menu: mid-run it asks first and saves, exactly like the HUD button;
+         on the title screen, Home Screen, and scorecard it follows the link straight
+         to the hub (a finished level's result is already auto-saved). */
+      document.getElementById("topMenuBtn").addEventListener("click", function(e){
+        var inGame = !document.getElementById("gameUI").hidden;
+        if (inGame && state && state.phase !== "finished"){
+          e.preventDefault();
+          closeMenu();
+          menuConfirm.hidden = false;
+        }
+      });
+      /* Save: on the scorecard it saves the finished level's result (same as the
+         scorecard's own Save Progress button); anywhere else it saves the run in
+         progress plus the saved level records and unlocks — then flashes "Saved ✓". */
+      var topSaveBtn = document.getElementById("topSaveBtn");
+      var topSaveTimer = null;
+      topSaveBtn.addEventListener("click", function(){
+        if (state && state.phase === "finished"){
+          saveCompletedLevel(true);
+          renderLevels();
+        } else {
+          saveProgress();
+          persistLevelProgress();
+        }
+        topSaveBtn.textContent = "Saved ✓";
+        topSaveBtn.classList.add("saved");
+        if (topSaveTimer) clearTimeout(topSaveTimer);
+        topSaveTimer = setTimeout(function(){
+          topSaveBtn.textContent = "Save";
+          topSaveBtn.classList.remove("saved");
+        }, 1600);
+      });
+
+      /* ================= Reset All Progress ================= */
+      var resetConfirm = document.getElementById("resetConfirm");
+      function openResetConfirm(){
+        closeMenu();
+        resetConfirm.hidden = false;
+      }
+      document.getElementById("resetProgressBtn").addEventListener("click", openResetConfirm);
+      document.getElementById("resetProgressBtnMenu").addEventListener("click", openResetConfirm);
+      document.getElementById("resetCancelBtn").addEventListener("click", function(){
+        resetConfirm.hidden = true;
+      });
+      resetConfirm.addEventListener("click", function(e){
+        if (e.target === resetConfirm) resetConfirm.hidden = true;
+      });
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape") resetConfirm.hidden = true;
+      });
+      document.getElementById("resetConfirmBtn").addEventListener("click", function(){
+        resetConfirm.hidden = true;
+        stopTimer();
+        /* Wipe all three stores: mid-run save, unlocked levels, completed-level records */
+        clearSave();
+        try {
+          localStorage.removeItem(UNLOCK_KEY);
+          localStorage.removeItem(PROGRESS_KEY);
+        } catch (e) { /* storage unavailable */ }
+        unlocked = { trainee: true, journeyman: false, master: false };
+        levelProgress = { trainee: null, journeyman: null, master: null };
+        completionSaveKey = "";
+        currentLevel = "trainee";
+        state = newState();
+        /* Land on a fresh Home Screen: Trainee only, no saved run, no records */
+        document.getElementById("titleScreen").style.display = "none";
+        document.getElementById("gameUI").hidden = true;
+        document.getElementById("homeScreen").hidden = false;
+        document.getElementById("endScreen").classList.remove("show");
+        document.getElementById("playArea").style.display = "";
         renderLevels();
         updateResumeUI();
         window.scrollTo({ top: 0 });
