@@ -90,7 +90,7 @@
       .reset-btn{ border-color:var(--bad); color:var(--bad); }
 
       /* ---------- Sticky top bar (Corn Games site only) ---------- */
-      /* One bar that lives outside every screen, so Back to title screen + Save are pinned to the very top of the title screen, Home Screen, game screen, bonus questions, and scorecard alike — always visible without scrolling. It starts hidden and is only unhidden on corn-games.vercel.app by the gate script (body gets .corn-host there). Off the Corn Games site, the Home Screen carries its own always-visible Back to menu exit button instead (see .home-exit). */
+      /* One bar that lives outside every screen, so Back to title screen + Save are pinned to the very top of the Home Screen, game screen, bonus questions, and scorecard alike — always visible without scrolling. It is hidden while the TITLE screen is showing (the player is already there and there is nothing to save yet); the gate script syncs its visibility with the title screen. It starts hidden and is only unhidden on corn-games.vercel.app by the gate script (body gets .corn-host there). Off the Corn Games site, the Home Screen carries its own always-visible Back to menu exit button instead (see .home-exit). */
       .top-bar{
         position:sticky; top:0; z-index:35;
         display:flex; align-items:center; gap:10px;
@@ -110,11 +110,8 @@
       .top-bar-btn svg{ width:20px; height:20px; flex:none; }
       .top-bar-btn.save{ background:var(--accent); color:var(--accent-ink); border-color:transparent; min-width:108px; }
       .top-bar-btn.save.saved{ background:var(--good); color:#fff; }
-      /* When the bar is showing (Corn Games host), the game HUD sticks just below it instead of sliding underneath, and the centered title art leaves room for the bar's height (bar ≈ 60px). */
+      /* When the bar is showing (Corn Games host), the game HUD sticks just below it instead of sliding underneath. The bar never shows on the title screen, so the title art needs no room reserved for it. */
       body.corn-host .hud{ top:68px; }
-      body.corn-host .title-screen{ min-height:calc(100dvh - 48px - 60px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-      body.corn-host .title-art-wrap{ width:min(100%, calc((100dvh - 48px - 60px - 76px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))) * 1.5)); }
-      body.corn-host .enter-sim-btn{ width:min(100%, calc((100dvh - 48px - 60px - 76px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))) * 1.5)); }
 
       /* ---------- Home screen ---------- */
       .home-screen{ max-width:780px; margin:0 auto; }
@@ -429,7 +426,7 @@
         });
       })();
     </script>
-    <!-- Sticky top bar: Back to title screen + Save, pinned to the very top of EVERY screen (title, Home, game, bonus questions, scorecard). Starts hidden — the gate script below the title screen unhides it only on corn-games.vercel.app. -->
+    <!-- Sticky top bar: Back to title screen + Save, pinned to the very top of every screen EXCEPT the title screen (Home, game, bonus questions, scorecard). Starts hidden — the gate script below the title screen unhides it only on corn-games.vercel.app, and keeps it hidden while the title screen is showing. -->
     <div class="top-bar" id="topBar" hidden role="region" aria-label="Menu and save">
       <button class="top-bar-btn" id="topMenuBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -450,15 +447,25 @@
       </section>
       <script>
         /* The sticky top bar (Back to title screen + Save) shows only on the Corn Games site — never on the
-           Muse preview or anywhere else. This gate unhides the bar and tags the body .corn-host so the
-           HUD and the centered title art leave room for it. The Home Screen's own exit button
-           (#homeExitBtn) is NOT gated: it shows on every host, and on the Corn Games site itself its
-           target is shortened to the hub root "/". */
+           Muse preview or anywhere else. This gate tags the body .corn-host (so the HUD leaves room for
+           the bar) and syncs the bar's visibility with the title screen: hidden while the title screen is
+           showing — the player is already there and there is nothing to save yet — and visible on every
+           other screen. Every screen change toggles the title screen's style.display, so an observer on
+           that one attribute keeps the bar in step with no changes to the game's navigation code.
+           The Home Screen's own exit button (#homeExitBtn) is NOT gated: it shows on every host, and on
+           the Corn Games site itself its target is shortened to the hub root "/". */
         document.addEventListener("DOMContentLoaded", function () {
           if (window.location.hostname === "corn-games.vercel.app") {
             var topBar = document.getElementById("topBar");
-            if (topBar) topBar.hidden = false;
+            var titleScreen = document.getElementById("titleScreen");
             document.body.classList.add("corn-host");
+            if (topBar && titleScreen) {
+              var syncTopBar = function () {
+                topBar.hidden = titleScreen.style.display !== "none";
+              };
+              syncTopBar();
+              new MutationObserver(syncTopBar).observe(titleScreen, { attributes: true, attributeFilter: ["style"] });
+            }
             var homeExitBtn = document.getElementById("homeExitBtn");
             if (homeExitBtn) homeExitBtn.setAttribute("href", "/");
           }
@@ -1912,9 +1919,10 @@
       });
 
       /* ================= Sticky top bar (Corn Games site only) ================= */
-      /* Back to title screen: mid-run it asks first and saves; on the title screen,
-         Home Screen, and scorecard it goes straight back to the title screen
-         (a finished level's result is already auto-saved). */
+      /* The bar itself is hidden while the title screen is showing (see the gate
+         script by the title screen). Back to title screen: mid-run it asks first
+         and saves; on the Home Screen and scorecard it goes straight back to the
+         title screen (a finished level's result is already auto-saved). */
       document.getElementById("topMenuBtn").addEventListener("click", function(){
         var inGame = !document.getElementById("gameUI").hidden;
         if (inGame && state && state.phase !== "finished"){
