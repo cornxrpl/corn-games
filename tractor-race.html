@@ -311,7 +311,6 @@
       display: none;
     }
     #setupScreen[data-setup-step="race"] .title-hero,
-    #setupScreen[data-setup-step="race"] .tip-wallet,
     #setupScreen[data-setup-step="race"] #chooseHeading,
     #setupScreen[data-setup-step="race"] .tractors,
     #setupScreen[data-setup-step="race"] .next-screen-row {
@@ -493,7 +492,7 @@
     .howto-foot { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; line-height: 1.5; }
     .howto-copy-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; }
     .howto-copy-row .copy-status { margin: 0; min-height: 0; }
-    .setup-panel, .leaderboard, .tip-wallet {
+    .setup-panel, .leaderboard {
       background: var(--panel);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
@@ -509,7 +508,6 @@
       font-weight: 400;
       margin: 0 0 14px;
     }
-    #setupScreen #tipHeading,
     #setupScreen #chooseHeading,
     #setupScreen label[for="lapCount"],
     #setupScreen label[for="trackStyle"],
@@ -759,9 +757,7 @@
     .winner-meta { color: var(--muted); font-size: .74rem; }
     .winner-time { font-weight: 900; font-variant-numeric: tabular-nums; }
     .empty-board { padding: 28px 22px 30px; color: var(--muted); line-height: 1.45; }
-    .tip-wallet { border-radius: 22px 8px 22px 8px; padding: 18px; }
-    .tip-wallet h2 { margin: 0 0 4px; font-family: "Bree Serif", serif; font-size: 1.3rem; font-weight: 400; }
-    .tip-cheat-word,
+    .title-cheat-word,
     .race-cheat-word {
       appearance: none;
       margin: 0;
@@ -773,7 +769,19 @@
       cursor: pointer;
     }
     .race-cheat-word { line-height: inherit; letter-spacing: inherit; text-align: left; }
-    .tip-cheat-word:focus-visible,
+    .title-cheat-word {
+      display: block;
+      width: 100%;
+      padding: 8px 0;
+      margin: -8px 0;
+      line-height: inherit;
+      letter-spacing: inherit;
+      text-align: left;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .title-cheat-word:focus-visible,
     .race-cheat-word:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
     .tractor-choice[hidden] { display: none !important; }
     body.santa-unlock-flash::after {
@@ -788,21 +796,6 @@
       0%, 25%, 50%, 75% { background: rgba(219, 28, 28, .58); }
       12.5%, 37.5%, 62.5%, 87.5% { background: rgba(0, 166, 68, .6); }
       100% { background: transparent; }
-    }
-    .tip-wallet > p { margin: 0 0 12px; color: var(--muted); font-size: .8rem; line-height: 1.4; }
-    .wallet-copy-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; }
-    .wallet-address {
-      display: flex;
-      align-items: center;
-      min-width: 0;
-      border: 1px solid #111;
-      border-radius: 9px;
-      background: var(--theme-accent);
-      padding: 10px 11px;
-      color: #000;
-      font: 700 .72rem/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      overflow-wrap: anywhere;
-      user-select: all;
     }
     .copy-wallet {
       border: 0;
@@ -1596,8 +1589,6 @@
     :root:not([data-theme="light"]) #setupScreen .hero-copy h1,
     :root:not([data-theme="light"]) #setupScreen .hero-copy p,
     :root:not([data-theme="light"]) #setupScreen .howto-open,
-    :root:not([data-theme="light"]) #setupScreen .tip-wallet h2,
-    :root:not([data-theme="light"]) #setupScreen .tip-wallet > p,
     :root:not([data-theme="light"]) #setupScreen .section-title,
     :root:not([data-theme="light"]) #setupScreen .setup-fields label,
     :root:not([data-theme="light"]) #setupScreen .field-label,
@@ -1647,19 +1638,8 @@
       </div>
       <div class="setup-grid">
         <div class="main-stack">
-          <section class="tip-wallet" aria-labelledby="tipHeading">
-            <h2 id="tipHeading"><button class="tip-cheat-word" id="tipCheatTrigger" type="button" aria-label="Tip">Tip</button> The Pit Crew</h2>
-            <p>Tap the button to copy the wallet address.</p>
-            <div class="wallet-copy-row">
-              <code class="wallet-address" id="walletAddress">rfzUGoNR8pTbFc92Myv2hCJ39ysNC213Ae</code>
-              <button class="copy-wallet" id="copyWalletBtn" type="button" aria-describedby="copyStatus">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Copy
-              </button>
-            </div>
-            <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
-          </section>
           <section class="setup-panel" aria-labelledby="chooseHeading">
-          <h2 class="section-title" id="chooseHeading">Select Your Tractor</h2>
+          <h2 class="section-title" id="chooseHeading"><button class="title-cheat-word" id="tractorTitleCheatTrigger" type="button" aria-label="Select Your Tractor">Select Your Tractor</button></h2>
           <div class="tractors" id="tractorChoices">
             <button class="tractor-choice selected" type="button" data-tractor="green" aria-pressed="true" style="--tractor:#00ff00">
               <span class="tractor-swatch" aria-hidden="true"><svg viewBox="0 0 100 68"><path class="paint outline" d="M18 40h20V15h23l8 24h17v13H18z"/><path class="paint-dark outline" d="M51 38h39v12H51z"/><path class="window" d="M43 20h14l5 17H43z"/><rect class="paint-dark outline" x="76" y="12" width="6" height="26" rx="2"/><rect class="outline" x="80" y="9" width="8" height="5" rx="2" fill="#333"/><circle class="tire" cx="25" cy="50" r="15"/><circle class="hub" cx="25" cy="50" r="6"/><circle class="tire" cx="76" cy="53" r="10"/><circle class="hub" cx="76" cy="53" r="4"/><rect class="highlight" x="52" y="42" width="30" height="3" rx="1.5"/><text class="tractor-mark" x="69" y="50" text-anchor="middle">XMΣMΣ</text></svg></span><strong>XMΣMΣ 🟩</strong><small>Balanced</small>
@@ -2102,7 +2082,6 @@
   <script>
   (function () {
     'use strict';
-    if (window.Hub) { Hub.menuButton(); }
     var canvas = document.getElementById('track');
     var ctx = canvas.getContext('2d');
     var canvasShell = document.getElementById('canvasShell');
@@ -2160,7 +2139,7 @@
     var coinPopupHeading = document.getElementById('coinPopupHeading');
     var coinPopupDetail = document.getElementById('coinPopupDetail');
     var coinPopupClose = document.getElementById('coinPopupClose');
-    var tipCheatTrigger = document.getElementById('tipCheatTrigger');
+    var tractorTitleCheatTrigger = document.getElementById('tractorTitleCheatTrigger');
     var raceRowsCheatTrigger = document.getElementById('raceRowsCheatTrigger');
     var lastCoinPopupFocus = null;
     var lastUpgradesFocus = null;
@@ -2257,8 +2236,8 @@
     var santaTractorCheatTaps = 0;
     var santaTractorIsUnlocked = false;
     var santaFlashTimer = 0;
-    var tipSecretTapCount = 0;
-    var tipSecretClaimed = false;
+    var titleSecretTapCount = 0;
+    var titleSecretClaimed = false;
     var diamondDashCheatUnlocked = false;
     var playedBonusTracks = Object.create(null);
     var SUPER_TRACTOR_WINS_REQUIRED = 3;
@@ -5154,7 +5133,6 @@
           addDebugEntry('Track unlocked · ' + SECRET_COIN_TRACK.name + ' with ' + sessionCoins + ' coins and XRP Super Tractor {X} unlocked · announcer called track name');
         }
       }
-      if (window.Hub) { Hub.submitScore('tractor-race', sessionCoins); }
       finishResultEl.dataset.outcome = winner.player ? 'win' : 'lose';
       fireworkParticles = [];
       nextFireworkAt = winner.player ? now : Infinity;
@@ -5185,6 +5163,7 @@
         finishAnnouncements.push('track-unlocked-' + unlock.key);
       });
       playAnnouncement(finishAnnouncements);
+      if (window.Hub) { Hub.submitScore('tractor-race', sessionCoins); }
     }
 
     function renderBoard() {
@@ -7529,40 +7508,6 @@
       }
     }
 
-    function copyWalletAddress() {
-      var address = document.getElementById('walletAddress').textContent.trim();
-      var button = document.getElementById('copyWalletBtn');
-      var status = document.getElementById('copyStatus');
-
-      function showCopied() {
-        status.textContent = 'Address copied — ready to paste.';
-        button.lastChild.textContent = ' Copied';
-        window.setTimeout(function () { button.lastChild.textContent = ' Copy'; }, 1800);
-      }
-
-      function fallbackCopy() {
-        var input = document.createElement('textarea');
-        input.value = address;
-        input.setAttribute('readonly', '');
-        input.style.position = 'fixed';
-        input.style.opacity = '0';
-        document.body.appendChild(input);
-        input.select();
-        try {
-          if (document.execCommand('copy')) showCopied();
-          else status.textContent = 'Select the address and copy it manually.';
-        } catch (e) {
-          status.textContent = 'Select the address and copy it manually.';
-        }
-        input.remove();
-      }
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(address).then(showCopied).catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    }
 
     function howToPlayText() {
       var parts = ['How To Play'];
@@ -7617,11 +7562,11 @@
       }
     }
 
-    function claimSecretTipCoins() {
-      if (tipSecretClaimed) return;
-      tipSecretTapCount++;
-      if (tipSecretTapCount < 5) return;
-      tipSecretClaimed = true;
+    function claimSecretTitleCoins() {
+      if (titleSecretClaimed) return;
+      titleSecretTapCount++;
+      if (titleSecretTapCount < 5) return;
+      titleSecretClaimed = true;
       diamondDashCheatUnlocked = true;
       sessionCoins += 5000;
       updateProgressUi();
@@ -7657,9 +7602,8 @@
     howToPlayClose.addEventListener('click',closeHowToPlay);
     howToPlayOverlay.addEventListener('click',function (e) { if (e.target === howToPlayOverlay) closeHowToPlay(); });
     document.addEventListener('keydown',handleOverlayKeys);
-    tipCheatTrigger.addEventListener('click',claimSecretTipCoins);
+    tractorTitleCheatTrigger.addEventListener('click',claimSecretTitleCoins);
     raceRowsCheatTrigger.addEventListener('click',unlockSantaTractorCheat);
-    document.getElementById('copyWalletBtn').addEventListener('click',copyWalletAddress);
     document.getElementById('copyHowToBtn').addEventListener('click',copyHowToPlay);
     document.getElementById('boostBtn').addEventListener('click',useBoost);
     document.getElementById('cornBtn').addEventListener('click',useCorn);
@@ -7698,6 +7642,7 @@
     window.addEventListener('pagehide', pauseAudioOffscreen);
     window.addEventListener('pageshow', resumeAudioOnscreen);
     playHomeLaunchAudio();
+    if (window.Hub) { Hub.menuButton(); }
     addDebugEntry('Game ready');
   })();
   </script>
